@@ -225,7 +225,7 @@ export function InternshipFieldsSection() {
             className="mt-3 font-display text-[clamp(30px,4vw,46px)] font-medium leading-[1.1] tracking-[-0.03em] text-[#222222]"
           >
             {INTERNSHIP_FIELDS_COPY.headingPrefix}
-            <span className="inline-block rounded-full bg-[#D3E1FF] px-4 py-0.5 text-[#222222]">
+            <span className="inline-block rounded-full bg-[#FFE4D8] px-4 py-0.5 text-[#E85C30]">
               {INTERNSHIP_FIELDS_COPY.headingPill}
             </span>
           </h2>
@@ -255,7 +255,7 @@ export function InternshipFieldsSection() {
                 className={cn(
                   "relative flex h-full min-w-[72px] overflow-hidden rounded-[28px]",
                   !prefersReducedMotion &&
-                    "transition-[flex-grow,background-color,border-color] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  "transition-[flex-grow,background-color,border-color] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
                   isActive
                     ? "border border-transparent bg-[#D3E1FF]"
                     : "border border-[#E4DED7] bg-white hover:border-[#5468C4]/40"
