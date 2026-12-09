@@ -214,7 +214,7 @@ export function InternshipFieldsSection() {
       aria-labelledby="internship-fields-heading"
       className="relative bg-[#FFF9F6] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
         {/* Section Header */}
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#5468C4] sm:text-base">
@@ -302,7 +302,7 @@ export function InternshipFieldsSection() {
                   aria-hidden={!isActive}
                   inert={!isActive}
                   className={cn(
-                    "absolute inset-y-0 left-0 flex w-[410px] flex-col justify-between p-8 pr-10 xl:w-[560px] xl:px-10 xl:pr-12",
+                    "absolute inset-y-0 left-0 flex w-[410px] flex-col justify-between p-8 pr-10 xl:w-[640px] xl:px-10 xl:pr-12",
                     !prefersReducedMotion && "transition-opacity duration-300",
                     isActive
                       ? "opacity-100 delay-150"
