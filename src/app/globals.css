@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-accent: var(--font-accent), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Base Neutrals */
+  --color-cream: #FFF9F6;
+  --color-card: #FFFFFF;
+  --color-ink: #222222;
+  --color-cream-text: #FFF9F6;
+
+  /* Primary Accent — Coral */
+  --color-coral: #FF7448;
+  --color-coral-dark: #E85C30;
+  --color-coral-light: #FF9B78;
+  --color-coral-tint: #FFE4D8;
+
+  /* Highlight — Periwinkle Blue */
+  --color-periwinkle: #5468C4;
+  --color-periwinkle-dark: #39428F;
+  --color-periwinkle-tint: #D3E1FF;
+  --color-periwinkle-tint-alt: #E8EFFF;
+
+  /* Supporting Neutrals */
+  --color-gray-900: #222222;
+  --color-gray-600: #6B655F;
+  --color-gray-300: #E4DED7;
+  --color-gray-100: #F6F1EC;
+
+  /* Semantic States */
+  --color-success: #5A8A6B;
+  --color-warning: #D9A441;
+  --color-error: #B23A2E;
+  --color-info: #5468C4;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFF9F6;
+  color: #222222;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Subtle architectural grid background matching the visual reference */
+.bg-yaxora-grid {
+  background-color: #FFF9F6;
+  background-image:
+    linear-gradient(to right, rgba(228, 222, 215, 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(228, 222, 215, 0.42) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
