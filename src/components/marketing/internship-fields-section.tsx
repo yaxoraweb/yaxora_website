@@ -142,6 +142,7 @@ function FieldIconBadge({
 export function InternshipFieldsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isFinePointer, setIsFinePointer] = useState(false);
+  const hoverTimerRef = useRef<number | null>(null);
   const desktopButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const mobileButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const prefersReducedMotion = useReducedMotion();
@@ -154,12 +155,30 @@ export function InternshipFieldsSection() {
     mq.addEventListener("change", updatePointer);
     return () => {
       mq.removeEventListener("change", updatePointer);
+      if (hoverTimerRef.current !== null) {
+        window.clearTimeout(hoverTimerRef.current);
+      }
     };
   }, []);
 
+  const selectCard = (index: number) => {
+    if (index === activeIndex) return;
+    setActiveIndex(index);
+  };
+
+  const clearHoverTimer = () => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  };
+
   const handleDesktopMouseEnter = (index: number) => {
     if (!isFinePointer) return;
-    setActiveIndex(index);
+    clearHoverTimer();
+    hoverTimerRef.current = window.setTimeout(() => {
+      selectCard(index);
+    }, 60);
   };
 
   const handleKeyNavigation = (
@@ -198,7 +217,7 @@ export function InternshipFieldsSection() {
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
         {/* Section Header */}
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5468C4] sm:text-sm">
+          <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#5468C4] sm:text-base">
             {INTERNSHIP_FIELDS_COPY.eyebrow}
           </p>
           <h2
@@ -216,7 +235,10 @@ export function InternshipFieldsSection() {
         </div>
 
         {/* Desktop (>= 1024px): Horizontal Expanding Card Accordion */}
-        <div className="mt-10 hidden h-[470px] gap-3 lg:flex">
+        <div
+          className="mt-10 hidden h-[470px] gap-3 lg:flex"
+          onMouseLeave={clearHoverTimer}
+        >
           {INTERNSHIP_FIELDS.map((field, index) => {
             const isActive = index === activeIndex;
             const panelId = `desktop-field-panel-${field.slug}`;
@@ -228,10 +250,10 @@ export function InternshipFieldsSection() {
                 className={cn(
                   "relative flex h-full min-w-0 overflow-hidden rounded-[28px]",
                   !prefersReducedMotion &&
-                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
                   isActive
                     ? "flex-1 bg-[#D3E1FF]"
-                    : "w-[60px] shrink-0 border border-[#E4DED7] bg-white hover:border-[#5468C4]/40 xl:w-[72px]"
+                    : "w-[72px] shrink-0 border border-[#E4DED7] bg-white hover:border-[#5468C4]/40"
                 )}
               >
                 {/* Collapsed Header Button (only number + vertical name) */}
@@ -242,8 +264,8 @@ export function InternshipFieldsSection() {
                   type="button"
                   aria-expanded={isActive}
                   aria-controls={panelId}
-                  onClick={() => setActiveIndex(index)}
-                  onFocus={() => setActiveIndex(index)}
+                  onClick={() => selectCard(index)}
+                  onFocus={() => selectCard(index)}
                   onKeyDown={(e) =>
                     handleKeyNavigation(e, index, desktopButtonRefs, "horizontal")
                   }
@@ -252,7 +274,7 @@ export function InternshipFieldsSection() {
                     isActive ? "sr-only" : "cursor-pointer"
                   )}
                 >
-                  <span className="font-mono text-xs font-medium text-[#6B655F]">
+                  <span className="font-mono text-base font-semibold text-[#5468C4] sm:text-lg">
                     {field.number}
                   </span>
 
@@ -267,15 +289,13 @@ export function InternshipFieldsSection() {
                   </span>
                 </button>
 
-                {/* Active Card Panel: fixed width prevents text reflow while card expands; shown immediately */}
+                {/* Active Card Panel: shown immediately while card expands with generous right padding */}
                 <div
                   id={panelId}
                   aria-hidden={!isActive}
                   inert={!isActive}
                   className={cn(
-                    "absolute inset-y-0 left-0 flex w-[464px] flex-col justify-between py-8 pl-8 pr-10 xl:w-[556px] xl:py-9 xl:pl-9 xl:pr-12",
-                    !prefersReducedMotion &&
-                      "transition-opacity duration-200 ease-out",
+                    "absolute inset-0 flex w-full flex-col justify-between px-8 py-8 pr-10 xl:px-10 xl:pr-12",
                     isActive
                       ? "opacity-100"
                       : "pointer-events-none opacity-0"
@@ -283,13 +303,13 @@ export function InternshipFieldsSection() {
                 >
                   {/* Top Row: Number top right */}
                   <div className="flex items-start justify-end">
-                    <span className="font-mono text-sm font-medium text-[#39428F]">
+                    <span className="font-mono text-base font-semibold text-[#39428F] sm:text-lg">
                       {field.number}
                     </span>
                   </div>
 
                   {/* Main Content: Icon, Name, Long Description, Focus Chips, CTA */}
-                  <div className="max-w-xl">
+                  <div className="min-w-[340px] max-w-[520px] pr-2">
                     <FieldIconBadge field={field} size="lg" />
 
                     <h3 className="mt-4 font-display text-[30px] font-medium leading-[1.14] tracking-[-0.025em] text-[#222222] xl:text-[32px]">
@@ -354,14 +374,16 @@ export function InternshipFieldsSection() {
                   type="button"
                   aria-expanded={isActive}
                   aria-controls={panelId}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => {
+                    setActiveIndex(index);
+                  }}
                   onKeyDown={(e) =>
                     handleKeyNavigation(e, index, mobileButtonRefs, "vertical")
                   }
                   className="flex min-h-[56px] w-full items-center justify-between gap-3 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#39428F]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="shrink-0 font-mono text-xs font-medium text-[#5468C4]">
+                    <span className="shrink-0 font-mono text-base font-semibold text-[#5468C4]">
                       {field.number}
                     </span>
                     <span className="truncate font-display text-lg font-medium tracking-[-0.02em] text-[#222222]">
