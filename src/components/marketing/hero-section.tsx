@@ -40,13 +40,13 @@ export function HeroSection() {
     prefersReducedMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
+        initial: { opacity: 0, y: 18 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] as const },
+      };
 
   return (
-    <section className="relative pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-12 lg:pb-10">
+    <section className="relative pt-8 pb-12 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-16">
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Column — Hero Copy & Primary CTAs */}

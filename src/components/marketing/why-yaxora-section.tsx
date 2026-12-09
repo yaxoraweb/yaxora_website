@@ -178,7 +178,7 @@ export function WhyYaxoraSection() {
   return (
     <section
       id="why-yaxora"
-      className="relative scroll-mt-24 pt-4 pb-14 sm:pt-6 sm:pb-16 lg:pt-8 lg:pb-20"
+      className="relative scroll-mt-24 py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
