@@ -216,22 +216,34 @@ export function InternshipFieldsSection() {
     >
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
         {/* Section Header */}
-        <div className="max-w-3xl">
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#5468C4] sm:text-base">
-            {INTERNSHIP_FIELDS_COPY.eyebrow}
-          </p>
-          <h2
-            id="internship-fields-heading"
-            className="mt-3 font-display text-[clamp(30px,4vw,46px)] font-medium leading-[1.1] tracking-[-0.03em] text-[#222222]"
-          >
-            {INTERNSHIP_FIELDS_COPY.headingPrefix}
-            <span className="inline-block rounded-full bg-[#D3E1FF] px-4 py-0.5 text-[#222222]">
-              {INTERNSHIP_FIELDS_COPY.headingPill}
-            </span>
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-[1.6] text-[#6B655F] sm:text-lg">
-            {INTERNSHIP_FIELDS_COPY.intro}
-          </p>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#5468C4] sm:text-base">
+              {INTERNSHIP_FIELDS_COPY.eyebrow}
+            </p>
+            <h2
+              id="internship-fields-heading"
+              className="mt-3 font-display text-[clamp(30px,4vw,46px)] font-medium leading-[1.1] tracking-[-0.03em] text-[#222222]"
+            >
+              {INTERNSHIP_FIELDS_COPY.headingPrefix}
+              <span className="inline-block rounded-full bg-[#D3E1FF] px-4 py-0.5 text-[#222222]">
+                {INTERNSHIP_FIELDS_COPY.headingPill}
+              </span>
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-[1.6] text-[#6B655F] sm:text-lg">
+              {INTERNSHIP_FIELDS_COPY.intro}
+            </p>
+          </div>
+
+          <div className="shrink-0">
+            <Link
+              href={INTERNSHIP_FIELDS_COPY.ctaHref}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#E4DED7] bg-white px-7 py-3.5 text-[15px] font-medium leading-[1.2] text-[#222222] shadow-[0_4px_14px_-6px_rgba(34,34,34,0.08)] transition-colors hover:bg-[#F6F1EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222222]"
+            >
+              <span>{INTERNSHIP_FIELDS_COPY.ctaLabel}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         {/* Desktop (>= 1024px): Horizontal Expanding Card Accordion */}
@@ -455,16 +467,6 @@ export function InternshipFieldsSection() {
           })}
         </div>
 
-        {/* Section Bottom CTA */}
-        <div className="mt-8 flex justify-center sm:mt-10">
-          <Link
-            href={INTERNSHIP_FIELDS_COPY.ctaHref}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#E4DED7] bg-white px-7 py-3.5 text-[15px] font-medium leading-[1.2] text-[#222222] shadow-[0_4px_14px_-6px_rgba(34,34,34,0.08)] transition-colors hover:bg-[#F6F1EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222222]"
-          >
-            <span>{INTERNSHIP_FIELDS_COPY.ctaLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </section>
   );
