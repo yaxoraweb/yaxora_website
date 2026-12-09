@@ -47,7 +47,7 @@ export function WhyYaxoraSection() {
             whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            className="lg:col-span-6"
           >
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#5468C4] sm:text-base">
               Why YAXORA
@@ -56,13 +56,13 @@ export function WhyYaxoraSection() {
               Experience that comes from doing.
             </h2>
 
-            <div className="mt-6 overflow-hidden rounded-3xl">
+            <div className="mt-6">
               <Image
-                src="/images/why-yaxora-students.jpg"
+                src="/images/why-yaxora-students.png"
                 alt="Students collaborating and building projects with YAXORA"
-                width={1024}
-                height={683}
-                className="h-auto w-full max-w-[440px] rounded-3xl object-contain mix-blend-multiply"
+                width={903}
+                height={615}
+                className="h-auto w-full max-w-[560px] object-contain"
                 priority={false}
               />
             </div>
@@ -78,7 +78,7 @@ export function WhyYaxoraSection() {
               delay: 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="lg:col-span-7"
+            className="lg:col-span-6"
           >
             <div className="rounded-[2rem] border border-[#E4DED7] bg-white p-6 shadow-[0_20px_50px_-18px_rgba(34,34,34,0.08)] sm:p-9 lg:p-10">
               <div className="divide-y divide-[#E4DED7]/80">
