@@ -180,7 +180,7 @@ export function InternshipFieldsSection() {
     setSettledIndex(null);
     settleTimerRef.current = window.setTimeout(() => {
       setSettledIndex(index);
-    }, 500);
+    }, 320);
   };
 
   const clearHoverTimer = () => {
@@ -265,24 +265,10 @@ export function InternshipFieldsSection() {
               <div
                 key={field.slug}
                 onMouseEnter={() => handleDesktopMouseEnter(index)}
-                onTransitionEnd={(e) => {
-                  if (
-                    isActive &&
-                    (e.propertyName === "flex-grow" ||
-                      e.propertyName === "width" ||
-                      e.propertyName === "flex-basis")
-                  ) {
-                    if (settleTimerRef.current !== null) {
-                      window.clearTimeout(settleTimerRef.current);
-                      settleTimerRef.current = null;
-                    }
-                    setSettledIndex(index);
-                  }
-                }}
                 className={cn(
                   "relative flex h-full min-w-0 overflow-hidden rounded-[28px]",
                   !prefersReducedMotion &&
-                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[650ms] ease-[cubic-bezier(0.4,0,0.2,1)]",
                   isActive
                     ? "flex-1 bg-[#D3E1FF]"
                     : "w-[72px] shrink-0 border border-[#E4DED7] bg-white hover:border-[#5468C4]/40"
@@ -321,13 +307,14 @@ export function InternshipFieldsSection() {
                   </span>
                 </button>
 
-                {/* Active Card Panel: card expands as blank surface first (280ms), then content appears cleanly with zero reflow */}
+                {/* Active Card Panel: fixed width prevents text reflow; fades in cleanly at 320ms */}
                 <div
                   id={panelId}
                   aria-hidden={!isActive}
                   inert={!isActive}
                   className={cn(
                     "absolute inset-y-0 left-0 flex w-[410px] flex-col justify-between p-8 pr-10 xl:w-[560px] xl:px-10 xl:pr-12",
+                    !prefersReducedMotion && "transition-opacity duration-150 ease-out",
                     isContentVisible
                       ? "opacity-100"
                       : "pointer-events-none opacity-0"
