@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import {
   INTERNSHIP_FIELDS,
@@ -141,8 +141,10 @@ function FieldIconBadge({
 
 export function InternshipFieldsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [settledIndex, setSettledIndex] = useState<number | null>(0);
   const [isFinePointer, setIsFinePointer] = useState(false);
   const hoverTimerRef = useRef<number | null>(null);
+  const settleTimerRef = useRef<number | null>(null);
   const desktopButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const mobileButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const prefersReducedMotion = useReducedMotion();
@@ -158,8 +160,28 @@ export function InternshipFieldsSection() {
       if (hoverTimerRef.current !== null) {
         window.clearTimeout(hoverTimerRef.current);
       }
+      if (settleTimerRef.current !== null) {
+        window.clearTimeout(settleTimerRef.current);
+      }
     };
   }, []);
+
+  const selectCard = (index: number) => {
+    if (index === activeIndex) return;
+    setActiveIndex(index);
+    if (settleTimerRef.current !== null) {
+      window.clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = null;
+    }
+    if (prefersReducedMotion) {
+      setSettledIndex(index);
+      return;
+    }
+    setSettledIndex(null);
+    settleTimerRef.current = window.setTimeout(() => {
+      setSettledIndex(index);
+    }, 620);
+  };
 
   const clearHoverTimer = () => {
     if (hoverTimerRef.current !== null) {
@@ -172,7 +194,7 @@ export function InternshipFieldsSection() {
     if (!isFinePointer) return;
     clearHoverTimer();
     hoverTimerRef.current = window.setTimeout(() => {
-      setActiveIndex(index);
+      selectCard(index);
     }, 120);
   };
 
@@ -236,6 +258,7 @@ export function InternshipFieldsSection() {
         >
           {INTERNSHIP_FIELDS.map((field, index) => {
             const isActive = index === activeIndex;
+            const isContentVisible = index === settledIndex;
             const panelId = `desktop-field-panel-${field.slug}`;
 
             return (
@@ -245,7 +268,7 @@ export function InternshipFieldsSection() {
                 className={cn(
                   "relative flex h-full min-w-0 overflow-hidden rounded-[28px]",
                   !prefersReducedMotion &&
-                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
                   isActive
                     ? "flex-1 bg-[#D3E1FF]"
                     : "w-[72px] shrink-0 border border-[#E4DED7] bg-white hover:border-[#5468C4]/40"
@@ -259,8 +282,8 @@ export function InternshipFieldsSection() {
                   type="button"
                   aria-expanded={isActive}
                   aria-controls={panelId}
-                  onClick={() => setActiveIndex(index)}
-                  onFocus={() => setActiveIndex(index)}
+                  onClick={() => selectCard(index)}
+                  onFocus={() => selectCard(index)}
                   onKeyDown={(e) =>
                     handleKeyNavigation(e, index, desktopButtonRefs, "horizontal")
                   }
@@ -284,83 +307,62 @@ export function InternshipFieldsSection() {
                   </span>
                 </button>
 
-                {/* Active Card Panel (always in DOM for SEO; inert when collapsed) */}
+                {/* Active Card Panel: fixed width prevents text reflow while card expands; visible only after expansion finishes */}
                 <div
                   id={panelId}
                   aria-hidden={!isActive}
                   inert={!isActive}
                   className={cn(
-                    "flex h-full w-full flex-col justify-between p-8",
-                    isActive
-                      ? "relative opacity-100"
-                      : "pointer-events-none absolute inset-0 opacity-0"
+                    "absolute inset-y-0 left-0 flex w-[520px] flex-col justify-between p-8 xl:w-[590px]",
+                    isContentVisible
+                      ? "opacity-100"
+                      : "pointer-events-none opacity-0"
                   )}
                 >
-                  <motion.div
-                    key={isActive ? `active-${field.slug}` : `inactive-${field.slug}`}
-                    initial={
-                      prefersReducedMotion || !isActive
-                        ? false
-                        : { opacity: 0, x: 16 }
-                    }
-                    animate={{ opacity: isActive ? 1 : 0, x: 0 }}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : {
-                            duration: 0.55,
-                            delay: 0.14,
-                            ease: [0.22, 1, 0.36, 1],
-                          }
-                    }
-                    className="flex h-full flex-col justify-between"
-                  >
-                    {/* Top Row: Number top right */}
-                    <div className="flex items-start justify-end">
-                      <span className="font-mono text-sm font-medium text-[#39428F]">
-                        {field.number}
-                      </span>
-                    </div>
+                  {/* Top Row: Number top right */}
+                  <div className="flex items-start justify-end">
+                    <span className="font-mono text-sm font-medium text-[#39428F]">
+                      {field.number}
+                    </span>
+                  </div>
 
-                    {/* Main Content: Icon, Name, Long Description, Focus Chips, CTA */}
-                    <div className="max-w-xl">
-                      <FieldIconBadge field={field} size="lg" />
+                  {/* Main Content: Icon, Name, Long Description, Focus Chips, CTA */}
+                  <div className="max-w-xl">
+                    <FieldIconBadge field={field} size="lg" />
 
-                      <h3 className="mt-4 font-display text-[30px] font-medium leading-[1.14] tracking-[-0.025em] text-[#222222] xl:text-[32px]">
-                        {field.name}
-                      </h3>
+                    <h3 className="mt-4 font-display text-[30px] font-medium leading-[1.14] tracking-[-0.025em] text-[#222222] xl:text-[32px]">
+                      {field.name}
+                    </h3>
 
-                      <p className="mt-3 text-[16px] leading-[1.55] text-[#6B655F] xl:text-[17px]">
-                        {field.description}
-                      </p>
+                    <p className="mt-3 text-[16px] leading-[1.55] text-[#6B655F] xl:text-[17px]">
+                      {field.description}
+                    </p>
 
-                      {/* Focus-Area Chips */}
-                      <ul
-                        aria-label={`${field.name} focus areas`}
-                        className="mt-4 flex flex-wrap gap-2"
-                      >
-                        {field.focusAreas.map((area) => (
-                          <li
-                            key={area}
-                            className="rounded-full border border-[#E4DED7] bg-white px-3.5 py-1 text-[13px] font-medium leading-[1.3] text-[#222222]"
-                          >
-                            {area}
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="mt-6">
-                        <Link
-                          href={`/internships/${field.slug}`}
-                          tabIndex={isActive ? 0 : -1}
-                          className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#FF7448] px-6 py-3 text-[15px] font-medium leading-[1.2] text-white shadow-[0_10px_24px_-8px_rgba(255,116,72,0.5)] transition-colors hover:bg-[#E85C30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222222]"
+                    <ul
+                      aria-label={`${field.name} focus areas`}
+                      className="mt-4 flex flex-wrap gap-2"
+                    >
+                      {field.focusAreas.map((area) => (
+                        <li
+                          key={area}
+                          className="rounded-full border border-[#E4DED7] bg-white px-3.5 py-1 text-[13px] font-medium leading-[1.3] text-[#222222]"
                         >
-                          <span>Explore {field.name}</span>
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                      </div>
+                          {area}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-6">
+                      <Link
+                        href={`/internships/${field.slug}`}
+                        tabIndex={isActive ? 0 : -1}
+                        className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#FF7448] px-6 py-3 text-[15px] font-medium leading-[1.2] text-white shadow-[0_10px_24px_-8px_rgba(255,116,72,0.5)] transition-colors hover:bg-[#E85C30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222222]"
+                      >
+                        <span>Explore {field.name}</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
             );
@@ -390,7 +392,10 @@ export function InternshipFieldsSection() {
                   type="button"
                   aria-expanded={isActive}
                   aria-controls={panelId}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => {
+                    setActiveIndex(index);
+                    setSettledIndex(index);
+                  }}
                   onKeyDown={(e) =>
                     handleKeyNavigation(e, index, mobileButtonRefs, "vertical")
                   }
