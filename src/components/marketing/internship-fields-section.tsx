@@ -141,10 +141,7 @@ function FieldIconBadge({
 
 export function InternshipFieldsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [settledIndex, setSettledIndex] = useState<number | null>(0);
   const [isFinePointer, setIsFinePointer] = useState(false);
-  const hoverTimerRef = useRef<number | null>(null);
-  const settleTimerRef = useRef<number | null>(null);
   const desktopButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const mobileButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const prefersReducedMotion = useReducedMotion();
@@ -157,45 +154,12 @@ export function InternshipFieldsSection() {
     mq.addEventListener("change", updatePointer);
     return () => {
       mq.removeEventListener("change", updatePointer);
-      if (hoverTimerRef.current !== null) {
-        window.clearTimeout(hoverTimerRef.current);
-      }
-      if (settleTimerRef.current !== null) {
-        window.clearTimeout(settleTimerRef.current);
-      }
     };
   }, []);
 
-  const selectCard = (index: number) => {
-    if (index === activeIndex) return;
-    setActiveIndex(index);
-    if (settleTimerRef.current !== null) {
-      window.clearTimeout(settleTimerRef.current);
-      settleTimerRef.current = null;
-    }
-    if (prefersReducedMotion) {
-      setSettledIndex(index);
-      return;
-    }
-    setSettledIndex(null);
-    settleTimerRef.current = window.setTimeout(() => {
-      setSettledIndex(index);
-    }, 620);
-  };
-
-  const clearHoverTimer = () => {
-    if (hoverTimerRef.current !== null) {
-      window.clearTimeout(hoverTimerRef.current);
-      hoverTimerRef.current = null;
-    }
-  };
-
   const handleDesktopMouseEnter = (index: number) => {
     if (!isFinePointer) return;
-    clearHoverTimer();
-    hoverTimerRef.current = window.setTimeout(() => {
-      selectCard(index);
-    }, 120);
+    setActiveIndex(index);
   };
 
   const handleKeyNavigation = (
@@ -252,13 +216,9 @@ export function InternshipFieldsSection() {
         </div>
 
         {/* Desktop (>= 1024px): Horizontal Expanding Card Accordion */}
-        <div
-          className="mt-10 hidden h-[470px] gap-3 lg:flex"
-          onMouseLeave={clearHoverTimer}
-        >
+        <div className="mt-10 hidden h-[470px] gap-3 lg:flex">
           {INTERNSHIP_FIELDS.map((field, index) => {
             const isActive = index === activeIndex;
-            const isContentVisible = index === settledIndex;
             const panelId = `desktop-field-panel-${field.slug}`;
 
             return (
@@ -268,10 +228,10 @@ export function InternshipFieldsSection() {
                 className={cn(
                   "relative flex h-full min-w-0 overflow-hidden rounded-[28px]",
                   !prefersReducedMotion &&
-                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
                   isActive
                     ? "flex-1 bg-[#D3E1FF]"
-                    : "w-[72px] shrink-0 border border-[#E4DED7] bg-white hover:border-[#5468C4]/40"
+                    : "w-[60px] shrink-0 border border-[#E4DED7] bg-white hover:border-[#5468C4]/40 xl:w-[72px]"
                 )}
               >
                 {/* Collapsed Header Button (only number + vertical name) */}
@@ -282,8 +242,8 @@ export function InternshipFieldsSection() {
                   type="button"
                   aria-expanded={isActive}
                   aria-controls={panelId}
-                  onClick={() => selectCard(index)}
-                  onFocus={() => selectCard(index)}
+                  onClick={() => setActiveIndex(index)}
+                  onFocus={() => setActiveIndex(index)}
                   onKeyDown={(e) =>
                     handleKeyNavigation(e, index, desktopButtonRefs, "horizontal")
                   }
@@ -307,14 +267,16 @@ export function InternshipFieldsSection() {
                   </span>
                 </button>
 
-                {/* Active Card Panel: fixed width prevents text reflow while card expands; visible only after expansion finishes */}
+                {/* Active Card Panel: fixed width prevents text reflow while card expands; shown immediately */}
                 <div
                   id={panelId}
                   aria-hidden={!isActive}
                   inert={!isActive}
                   className={cn(
-                    "absolute inset-y-0 left-0 flex w-[520px] flex-col justify-between p-8 xl:w-[590px]",
-                    isContentVisible
+                    "absolute inset-y-0 left-0 flex w-[464px] flex-col justify-between py-8 pl-8 pr-10 xl:w-[556px] xl:py-9 xl:pl-9 xl:pr-12",
+                    !prefersReducedMotion &&
+                      "transition-opacity duration-200 ease-out",
+                    isActive
                       ? "opacity-100"
                       : "pointer-events-none opacity-0"
                   )}
@@ -392,10 +354,7 @@ export function InternshipFieldsSection() {
                   type="button"
                   aria-expanded={isActive}
                   aria-controls={panelId}
-                  onClick={() => {
-                    setActiveIndex(index);
-                    setSettledIndex(index);
-                  }}
+                  onClick={() => setActiveIndex(index)}
                   onKeyDown={(e) =>
                     handleKeyNavigation(e, index, mobileButtonRefs, "vertical")
                   }
