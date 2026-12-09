@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, ShieldCheck, X } from "lucide-react";
 import { YaxoraLogo } from "@/components/yaxora-logo";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 interface NavDropdownItem {
@@ -26,19 +27,19 @@ const NAV_GROUPS: NavGroup[] = [
     label: "Internships",
     items: [
       {
-        label: "Explore Internships",
+        label: "Explore internships",
         description: "Project-based virtual internships across domains.",
         href: "/internships",
       },
       {
-        label: "How It Works",
-        description: "From choosing a brief to earning a verifiable certificate.",
-        href: "/how-it-works",
+        label: "Duration & tiers",
+        description: "15 to 180 day programs, Beginner to Capstone.",
+        href: "/internships#plans",
       },
       {
-        label: "Durations & Tiers",
-        description: "15 to 180 day programs, Beginner to Capstone.",
-        href: "/internships#programs",
+        label: "How it works",
+        description: "From choosing a brief to earning a verifiable certificate.",
+        href: "/#how-it-works",
       },
     ],
   },
@@ -55,12 +56,7 @@ const NAV_GROUPS: NavGroup[] = [
       {
         label: "About YAXORA",
         description: "Our mission, principles, and student ecosystem vision.",
-        href: "/about",
-      },
-      {
-        label: "Verify Certificate",
-        description: "Check the authenticity of a YAXORA certificate ID.",
-        href: "/verify",
+        href: "/#about",
       },
     ],
   },
@@ -71,12 +67,12 @@ const NAV_GROUPS: NavGroup[] = [
       {
         label: "FAQ",
         description: "Answers on eligibility, evaluation, and fees.",
-        href: "/faq",
+        href: "/#faq",
       },
       {
-        label: "Contact Us",
+        label: "Contact us",
         description: "Reach out with questions about programs or submissions.",
-        href: "/contact",
+        href: "/#contact",
       },
     ],
   },
@@ -85,8 +81,26 @@ const NAV_GROUPS: NavGroup[] = [
 export function Navbar() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+
+    const supabase = createClient();
+    supabase.auth.getSession().then(({ data }) => {
+      setIsLoggedIn(Boolean(data.session?.user));
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(Boolean(session?.user));
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -113,6 +127,9 @@ export function Navbar() {
   const toggleDropdown = (id: string) => {
     setOpenDropdown((prev) => (prev === id ? null : id));
   };
+
+  const authHref = isLoggedIn ? "/dashboard" : "/login";
+  const authLabel = isLoggedIn ? "Dashboard" : "Sign In";
 
   return (
     <header className="sticky top-0 z-50 w-full px-4 pt-3 sm:px-6 sm:pt-4">
@@ -211,18 +228,24 @@ export function Navbar() {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/verify"
-              title="Verify Certificate"
-              aria-label="Verify Certificate"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#E8EFFF] text-[#5468C4] transition-colors hover:bg-[#D3E1FF] hover:text-[#39428F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5468C4]"
+              title="Verify a certificate"
+              aria-label="Verify a certificate"
+              className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#E8EFFF] text-[#5468C4] transition-colors hover:bg-[#D3E1FF] hover:text-[#39428F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5468C4]"
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <span
+                role="tooltip"
+                className="pointer-events-none absolute top-full right-0 mt-2.5 whitespace-nowrap rounded-lg border border-[#E4DED7] bg-white px-2.5 py-1 text-xs font-medium text-[#222222] opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+              >
+                Verify a certificate
+              </span>
             </Link>
 
             <Link
-              href="/login"
+              href={authHref}
               className="hidden rounded-full px-4 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F6F1EC] hover:text-[#FF7448] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7448] sm:inline-flex"
             >
-              Sign In
+              {authLabel}
             </Link>
 
             {/* Mobile Menu Toggle */}
@@ -290,11 +313,11 @@ export function Navbar() {
 
                 <div className="border-t border-[#E4DED7] pt-3">
                   <Link
-                    href="/login"
+                    href={authHref}
                     onClick={() => setMobileOpen(false)}
                     className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#FF7448] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#E85C30]"
                   >
-                    Sign In
+                    {authLabel}
                   </Link>
                 </div>
               </div>
