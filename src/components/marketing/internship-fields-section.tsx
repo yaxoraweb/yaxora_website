@@ -180,7 +180,7 @@ export function InternshipFieldsSection() {
     setSettledIndex(null);
     settleTimerRef.current = window.setTimeout(() => {
       setSettledIndex(index);
-    }, 280);
+    }, 500);
   };
 
   const clearHoverTimer = () => {
@@ -265,10 +265,24 @@ export function InternshipFieldsSection() {
               <div
                 key={field.slug}
                 onMouseEnter={() => handleDesktopMouseEnter(index)}
+                onTransitionEnd={(e) => {
+                  if (
+                    isActive &&
+                    (e.propertyName === "flex-grow" ||
+                      e.propertyName === "width" ||
+                      e.propertyName === "flex-basis")
+                  ) {
+                    if (settleTimerRef.current !== null) {
+                      window.clearTimeout(settleTimerRef.current);
+                      settleTimerRef.current = null;
+                    }
+                    setSettledIndex(index);
+                  }
+                }}
                 className={cn(
                   "relative flex h-full min-w-0 overflow-hidden rounded-[28px]",
                   !prefersReducedMotion &&
-                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "transition-[flex-grow,flex-basis,width,background-color,border-color] duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
                   isActive
                     ? "flex-1 bg-[#D3E1FF]"
                     : "w-[72px] shrink-0 border border-[#E4DED7] bg-white hover:border-[#5468C4]/40"
