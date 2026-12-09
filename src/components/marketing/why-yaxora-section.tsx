@@ -49,7 +49,7 @@ export function WhyYaxoraSection() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#5468C4] sm:text-base">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#5468C4] sm:text-base">
               Why YAXORA
             </p>
             <h2 className="mt-3 font-display text-[clamp(1.875rem,1.4rem+1.6vw,2.875rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#222222]">

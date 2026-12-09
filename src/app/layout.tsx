@@ -10,7 +10,7 @@ const sans = Geist({
 
 const mono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "600"],
   variable: "--font-mono",
   display: "swap",
 });
