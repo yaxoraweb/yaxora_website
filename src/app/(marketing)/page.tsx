@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/marketing/navbar";
 import { HeroSection } from "@/components/marketing/hero-section";
 import { WhyYaxoraSection } from "@/components/marketing/why-yaxora-section";
+import { InternshipFieldsSection } from "@/components/marketing/internship-fields-section";
 
 export default function HomePage() {
   return (
@@ -17,6 +18,7 @@ export default function HomePage() {
       </div>
       <main className="flex flex-1 flex-col">
         <WhyYaxoraSection />
+        <InternshipFieldsSection />
       </main>
     </div>
   );
