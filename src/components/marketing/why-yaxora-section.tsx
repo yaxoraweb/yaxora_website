@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 const WHY_YAXORA_POINTS = [
@@ -30,148 +31,6 @@ const WHY_YAXORA_POINTS = [
   },
 ];
 
-function StudentsIllustration() {
-  return (
-    <svg
-      viewBox="0 0 420 260"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Illustration of students building projects independently"
-      className="mt-6 h-auto w-full max-w-[380px]"
-    >
-      {/* Subtle desk/ground line */}
-      <path
-        d="M24 236H396"
-        stroke="#222222"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-
-      {/* Left student (Periwinkle sweater) */}
-      <path
-        d="M54 236V176C54 156 70 144 92 144H114C134 144 148 158 148 178V236"
-        fill="#D3E1FF"
-        stroke="#222222"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx="102"
-        cy="104"
-        r="24"
-        fill="#FFF9F6"
-        stroke="#222222"
-        strokeWidth="2"
-      />
-      {/* Hair */}
-      <path
-        d="M80 100C80 82 94 74 108 76C122 78 128 90 126 102C120 92 104 88 80 100Z"
-        fill="#222222"
-      />
-      {/* Raised hand with peace/code gesture */}
-      <path
-        d="M58 176L40 132C37 124 44 118 51 122L68 146"
-        fill="#D3E1FF"
-        stroke="#222222"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {/* Center student (Cream shirt + Coral accent badge) */}
-      <path
-        d="M150 236V154C150 136 164 124 184 124H218C238 124 252 136 252 154V236"
-        fill="#FFFFFF"
-        stroke="#222222"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx="201"
-        cy="82"
-        r="25"
-        fill="#FFF9F6"
-        stroke="#222222"
-        strokeWidth="2"
-      />
-      <path
-        d="M177 78C178 60 194 52 210 56C222 59 227 70 226 80C216 70 196 68 177 78Z"
-        fill="#222222"
-      />
-      {/* Laptop in front of center student */}
-      <rect
-        x="164"
-        y="178"
-        width="74"
-        height="48"
-        rx="8"
-        fill="#FFE4D8"
-        stroke="#222222"
-        strokeWidth="2"
-      />
-      <path
-        d="M188 202L196 210L214 192"
-        stroke="#FF7448"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {/* Right student (Coral tint top) */}
-      <path
-        d="M256 236V168C256 150 270 138 290 138H318C338 138 352 152 352 172V236"
-        fill="#FFE4D8"
-        stroke="#222222"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx="304"
-        cy="98"
-        r="24"
-        fill="#FFF9F6"
-        stroke="#222222"
-        strokeWidth="2"
-      />
-      <path
-        d="M280 96C282 76 298 68 314 72C326 75 330 88 328 98C318 88 298 86 280 96Z"
-        fill="#222222"
-      />
-      {/* Raised arm pointing up */}
-      <path
-        d="M348 168L364 116C366 108 358 103 352 108L334 144"
-        fill="#FFE4D8"
-        stroke="#222222"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {/* Floating spark / GitHub branch motif */}
-      <circle
-        cx="304"
-        cy="34"
-        r="14"
-        fill="#E8EFFF"
-        stroke="#5468C4"
-        strokeWidth="1.75"
-      />
-      <path
-        d="M298 34L302 38L310 30"
-        stroke="#5468C4"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M66 56L70 64L78 68L70 72L66 80L62 72L54 68L62 64L66 56Z"
-        fill="#FF7448"
-      />
-    </svg>
-  );
-}
-
 export function WhyYaxoraSection() {
   const prefersReducedMotion = useReducedMotion();
 
@@ -182,7 +41,7 @@ export function WhyYaxoraSection() {
     >
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column — Eyebrow, Heading & Editorial Illustration */}
+          {/* Left Column — Eyebrow, Heading & Illustration */}
           <motion.div
             initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
             whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
@@ -197,7 +56,16 @@ export function WhyYaxoraSection() {
               Experience that comes from doing.
             </h2>
 
-            <StudentsIllustration />
+            <div className="mt-6 overflow-hidden rounded-3xl">
+              <Image
+                src="/images/why-yaxora-students.jpg"
+                alt="Students collaborating and building projects with YAXORA"
+                width={1024}
+                height={683}
+                className="h-auto w-full max-w-[440px] rounded-3xl object-contain mix-blend-multiply"
+                priority={false}
+              />
+            </div>
           </motion.div>
 
           {/* Right Column — Clean White Card with the 4 Pillars */}
