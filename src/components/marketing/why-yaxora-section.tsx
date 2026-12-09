@@ -178,7 +178,7 @@ export function WhyYaxoraSection() {
   return (
     <section
       id="why-yaxora"
-      className="relative scroll-mt-24 py-14 sm:py-16 lg:py-20"
+      className="relative scroll-mt-24 bg-[#FFF9F6] py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -190,14 +190,11 @@ export function WhyYaxoraSection() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5468C4]">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#5468C4] sm:text-base">
               Why YAXORA
             </p>
             <h2 className="mt-3 font-display text-[clamp(1.875rem,1.4rem+1.6vw,2.875rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#222222]">
-              Experience that comes from{" "}
-              <span className="font-[family-name:var(--font-accent)] text-[1.08em] font-normal italic tracking-[-0.01em] text-[#FF7448]">
-                doing.
-              </span>
+              Experience that comes from doing.
             </h2>
 
             <StudentsIllustration />
@@ -229,7 +226,7 @@ export function WhyYaxoraSection() {
                     }
                   >
                     <div className="flex items-start gap-4">
-                      <span className="mt-1 shrink-0 font-mono text-xs font-medium text-[#5468C4]">
+                      <span className="mt-0.5 shrink-0 font-mono text-base font-semibold text-[#5468C4] sm:text-lg">
                         {point.number}
                       </span>
                       <div>
