@@ -46,7 +46,7 @@ export function HeroSection() {
         };
 
   return (
-    <section className="relative pt-8 pb-12 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-16">
+    <section className="relative pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-12 lg:pb-10">
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Column — Hero Copy & Primary CTAs */}
