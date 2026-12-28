@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AuthForm } from "@/components/auth/auth-form";
+import { LoginVisual } from "@/components/auth/login-visual";
 
 export const metadata: Metadata = {
   title: "Sign In | YAXORA",
@@ -28,8 +29,18 @@ export default async function LoginPage({
     params.next && params.next.startsWith("/") ? params.next : "/onboarding";
 
   return (
-    <main className="bg-yaxora-grid flex min-h-screen items-center justify-center px-4 py-12 sm:px-6">
-      <AuthForm initialError={initialError} nextPath={nextPath} />
+    <main className="bg-yaxora-grid relative flex min-h-screen items-center justify-center px-4 py-10 sm:px-6 lg:py-12">
+      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        {/* Left Section: Login Form */}
+        <div className="flex justify-center lg:col-span-6 lg:justify-start">
+          <AuthForm initialError={initialError} nextPath={nextPath} />
+        </div>
+
+        {/* Right Section: 3D Blueprint Visual + Orbit Animation */}
+        <div className="hidden lg:col-span-6 lg:flex lg:justify-center">
+          <LoginVisual />
+        </div>
+      </div>
     </main>
   );
 }

@@ -2,6 +2,10 @@ import { Navbar } from "@/components/marketing/navbar";
 import { HeroSection } from "@/components/marketing/hero-section";
 import { WhyYaxoraSection } from "@/components/marketing/why-yaxora-section";
 import { InternshipFieldsSection } from "@/components/marketing/internship-fields-section";
+import { AcademyPreviewSection } from "@/components/marketing/academy-preview-section";
+import { FaqSection } from "@/components/marketing/faq-section";
+import { ContactSection } from "@/components/marketing/contact-section";
+import { Footer } from "@/components/marketing/footer";
 
 export default function HomePage() {
   return (
@@ -19,7 +23,11 @@ export default function HomePage() {
       <main className="flex flex-1 flex-col">
         <WhyYaxoraSection />
         <InternshipFieldsSection />
+        <AcademyPreviewSection />
+        <FaqSection />
+        <ContactSection />
       </main>
+      <Footer />
     </div>
   );
 }

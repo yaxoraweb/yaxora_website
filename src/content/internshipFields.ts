@@ -1,3 +1,5 @@
+export type InternshipCategoryKey = "build" | "data-ai" | "secure-operate";
+
 export type FieldIconKey =
   | "full-stack"
   | "web-dev"
@@ -12,6 +14,7 @@ export interface InternshipField {
   number: string;
   name: string;
   slug: string;
+  category: InternshipCategoryKey;
   description: string;
   focusAreas: [string, string, string, string];
   iconKey: FieldIconKey;
@@ -35,6 +38,7 @@ export const INTERNSHIP_FIELDS: InternshipField[] = [
     number: "01",
     name: "Full Stack Development",
     slug: "full-stack-development",
+    category: "build",
     description:
       "Build complete applications from start to finish: the interface people see, the server logic behind it and the database that stores the data. You will design, connect and deliver a working product.",
     focusAreas: ["Front end", "Back end", "Databases", "APIs"],
@@ -44,6 +48,7 @@ export const INTERNSHIP_FIELDS: InternshipField[] = [
     number: "02",
     name: "Web Development",
     slug: "web-development",
+    category: "build",
     description:
       "Design and build fast, responsive websites with clean structure and polished interfaces. You will focus on how a site looks, behaves and performs across screens and devices.",
     focusAreas: [
@@ -58,6 +63,7 @@ export const INTERNSHIP_FIELDS: InternshipField[] = [
     number: "03",
     name: "Data Science & Analytics",
     slug: "data-science-analytics",
+    category: "data-ai",
     description:
       "Collect, clean and analyse data of your own, then turn the numbers into clear findings. You will practise asking the right questions and communicating what the data shows.",
     focusAreas: ["Data cleaning", "Analysis", "Visualisation", "Insights"],
@@ -67,6 +73,7 @@ export const INTERNSHIP_FIELDS: InternshipField[] = [
     number: "04",
     name: "AI & Machine Learning",
     slug: "ai-machine-learning",
+    category: "data-ai",
     description:
       "Build and evaluate machine learning models that learn from data. You will prepare your data, train and test models, and explain how well they perform and why.",
     focusAreas: [
@@ -81,6 +88,7 @@ export const INTERNSHIP_FIELDS: InternshipField[] = [
     number: "05",
     name: "Agentic AI",
     slug: "agentic-ai",
+    category: "data-ai",
     description:
       "Build AI agents that plan steps, use tools and complete tasks on their own. You will design how an agent reasons, takes action and recovers when something goes wrong.",
     focusAreas: ["Agent design", "Tool use", "Workflows", "Reliability"],
@@ -90,6 +98,7 @@ export const INTERNSHIP_FIELDS: InternshipField[] = [
     number: "06",
     name: "Cybersecurity",
     slug: "cybersecurity",
+    category: "secure-operate",
     description:
       "Learn to build more secure systems by understanding how they fail. You will find weaknesses in systems you build, apply protections and document how you fixed them.",
     focusAreas: [
@@ -102,8 +111,9 @@ export const INTERNSHIP_FIELDS: InternshipField[] = [
   },
   {
     number: "07",
-    name: "Mobile Development",
+    name: "Mobile App Development",
     slug: "mobile-development",
+    category: "build",
     description:
       "Design and build mobile applications with real features and clean structure. You will plan screens, manage data and deliver an app that works smoothly on a device.",
     focusAreas: [
@@ -118,6 +128,7 @@ export const INTERNSHIP_FIELDS: InternshipField[] = [
     number: "08",
     name: "DevOps",
     slug: "devops",
+    category: "secure-operate",
     description:
       "Automate how software moves from code to a running product. You will set up building, testing and deployment workflows and keep the result reliable.",
     focusAreas: ["Automation", "CI/CD", "Containers", "Monitoring"],

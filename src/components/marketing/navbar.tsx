@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, Menu, ShieldCheck, X } from "lucide-react";
+import { ChevronDown, LayoutGrid, Menu, X } from "lucide-react";
 import { YaxoraLogo } from "@/components/yaxora-logo";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
@@ -29,17 +29,17 @@ const NAV_GROUPS: NavGroup[] = [
       {
         label: "Explore internships",
         description: "Project-based virtual internships across domains.",
-        href: "/internships",
+        href: "/internships#exploreinternship",
       },
       {
         label: "Duration & tiers",
         description: "15 to 180 day programs, Beginner to Capstone.",
-        href: "/internships#plans",
+        href: "/internships#internshipstructure",
       },
       {
         label: "How it works",
         description: "From choosing a brief to earning a verifiable certificate.",
-        href: "/#how-it-works",
+        href: "/internships#howitworks",
       },
     ],
   },
@@ -55,8 +55,8 @@ const NAV_GROUPS: NavGroup[] = [
       },
       {
         label: "About YAXORA",
-        description: "Our mission, principles, and student ecosystem vision.",
-        href: "/#about",
+        description: "Our mission and principles.",
+        href: "/about",
       },
     ],
   },
@@ -227,12 +227,61 @@ export function Navbar() {
           {/* Right Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
+              href="/dashboard"
+              title="Open dashboard"
+              aria-label="Open dashboard"
+              className="group relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#FFE4D8] text-[#222222] transition-colors hover:bg-[#FF7448] hover:text-[#222222] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7448]"
+            >
+              <LayoutGrid
+                className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-105"
+                aria-hidden="true"
+              />
+              <span
+                role="tooltip"
+                className="pointer-events-none absolute top-full right-0 mt-2.5 whitespace-nowrap rounded-lg border border-[#E4DED7] bg-white px-2.5 py-1 text-xs font-medium text-[#222222] opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+              >
+                Dashboard
+              </span>
+            </Link>
+
+            <Link
               href="/verify"
               title="Verify a certificate"
               aria-label="Verify a certificate"
-              className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#E8EFFF] text-[#5468C4] transition-colors hover:bg-[#D3E1FF] hover:text-[#39428F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5468C4]"
+              className="group relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#E8EFFF] text-[#5468C4] transition-colors hover:bg-[#D3E1FF] hover:text-[#39428F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5468C4]"
             >
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              {/* Custom YAXORA rosette ribbon seal emblem */}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="h-[23px] w-[23px] transition-transform duration-300 group-hover:scale-105"
+              >
+                {/* Ribbon tails */}
+                <path
+                  d="M8.6 14.9L7.4 21.4L12 19.3L16.6 21.4L15.4 14.9"
+                  stroke="currentColor"
+                  strokeWidth="1.65"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {/* Scalloped seal rosette */}
+                <path
+                  d="M12 2.4l1.65 1.2 2-.2.95 1.85 1.85.95-.2 2 1.2 1.65-1.2 1.65.2 2-1.85.95-.95 1.85-2-.2L12 17.3l-1.65-1.2-2 .2-.95-1.85-1.85-.95.2-2L4.55 9.85l1.2-1.65-.2-2 1.85-.95.95-1.85 2 .2L12 2.4z"
+                  fill="#D3E1FF"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+                {/* Crisp coral check */}
+                <path
+                  d="M9.3 9.9L11.2 11.8L14.8 8.0"
+                  stroke="#FF7448"
+                  strokeWidth="1.95"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
               <span
                 role="tooltip"
                 className="pointer-events-none absolute top-full right-0 mt-2.5 whitespace-nowrap rounded-lg border border-[#E4DED7] bg-white px-2.5 py-1 text-xs font-medium text-[#222222] opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -311,7 +360,17 @@ export function Navbar() {
                   </div>
                 ))}
 
-                <div className="border-t border-[#E4DED7] pt-3">
+                <div className="space-y-2 border-t border-[#E4DED7] pt-3">
+                  {!isLoggedIn && (
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#E4DED7] bg-[#FFF9F6] px-5 py-2.5 text-sm font-medium text-[#222222] transition-colors hover:border-[#FF7448]"
+                    >
+                      <LayoutGrid className="h-4 w-4 text-[#FF7448]" aria-hidden="true" />
+                      <span>Dashboard</span>
+                    </Link>
+                  )}
                   <Link
                     href={authHref}
                     onClick={() => setMobileOpen(false)}

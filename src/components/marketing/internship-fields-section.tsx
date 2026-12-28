@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import {
   INTERNSHIP_FIELDS,
@@ -142,10 +142,20 @@ function FieldIconBadge({
 export function InternshipFieldsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isFinePointer, setIsFinePointer] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const hoverTimerRef = useRef<number | null>(null);
   const desktopButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const mobileButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "center center"],
+  });
+  const arrowPathLength = useTransform(scrollYProgress, [0.05, 0.65], [0, 1]);
+  const arrowTipOpacity = useTransform(scrollYProgress, [0.55, 0.72], [0, 1]);
+  const arrowTranslateY = useTransform(scrollYProgress, [0, 1], [16, -8]);
+  const arrowTranslateX = useTransform(scrollYProgress, [0, 1], [-12, 8]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -210,6 +220,7 @@ export function InternshipFieldsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="internship-fields"
       aria-labelledby="internship-fields-heading"
       className="relative bg-[#FFF9F6] py-16 sm:py-20 lg:py-24"
@@ -217,7 +228,7 @@ export function InternshipFieldsSection() {
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
         {/* Section Header */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
+          <div className="max-w-xl">
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#5468C4] sm:text-base">
               {INTERNSHIP_FIELDS_COPY.eyebrow}
             </p>
@@ -235,10 +246,51 @@ export function InternshipFieldsSection() {
             </p>
           </div>
 
-          <div className="shrink-0">
+          <div className="flex shrink-0 items-center gap-5 lg:gap-6">
+            {/* Large artistic loop-de-loop arrow placed cleanly to the left of the CTA (zero overlap) */}
+            <motion.svg
+              aria-hidden="true"
+              viewBox="0 0 420 200"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      x: arrowTranslateX,
+                      y: arrowTranslateY,
+                    }
+              }
+              className="pointer-events-none -mt-20 hidden h-[165px] w-[340px] shrink-0 text-[#FF7448] lg:block xl:-mt-24 xl:h-[200px] xl:w-[420px]"
+            >
+              <motion.path
+                d="M14 96 C78 36, 178 30, 194 90 C206 134, 134 146, 132 92 C128 24, 294 12, 386 146"
+                stroke="currentColor"
+                strokeWidth="3.4"
+                strokeLinecap="round"
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { pathLength: arrowPathLength }
+                }
+              />
+              <motion.path
+                d="M362 140 L390 152 L388 121 L375 137 Z"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { opacity: arrowTipOpacity }
+                }
+              />
+            </motion.svg>
+
             <Link
               href={INTERNSHIP_FIELDS_COPY.ctaHref}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#E4DED7] bg-white px-7 py-3.5 text-[15px] font-medium leading-[1.2] text-[#222222] shadow-[0_4px_14px_-6px_rgba(34,34,34,0.08)] transition-colors hover:bg-[#F6F1EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222222]"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#FF7448] px-7 py-3.5 text-[15px] font-medium leading-[1.2] text-white shadow-[0_12px_28px_-8px_rgba(255,116,72,0.55)] transition-all hover:bg-[#E85C30] hover:shadow-[0_14px_30px_-8px_rgba(232,92,48,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7448]"
             >
               <span>{INTERNSHIP_FIELDS_COPY.ctaLabel}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
