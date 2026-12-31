@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { validateDobIst } from "@/lib/auth/age";
 
 export const signInSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
@@ -28,14 +29,69 @@ export const signUpSchema = z
 
 export type SignUpInput = z.infer<typeof signUpSchema>;
 
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email("Please enter a valid email address."),
+});
+
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+
+export const resetPasswordSchema = z
+  .object({
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters.")
+      .max(72, "Password must be 72 characters or fewer."),
+    confirmPassword: z.string().min(1, "Please confirm your password."),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
+
+export const dobSchema = z
+  .object({
+    dateOfBirth: z
+      .string()
+      .trim()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, "Please select a valid date of birth."),
+    confirmDob: z.boolean(),
+  })
+  .superRefine((data, ctx) => {
+    const check = validateDobIst(data.dateOfBirth);
+    if (!check.valid) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["dateOfBirth"],
+        message: check.reason,
+      });
+    }
+    if (!data.confirmDob) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["confirmDob"],
+        message:
+          "Please confirm your date of birth. It cannot be changed later.",
+      });
+    }
+  });
+
+export type DobInput = z.infer<typeof dobSchema>;
+
 export const STUDENT_CATEGORIES = [
   "School Student",
   "College Student",
   "Other",
 ] as const;
 
-export const studentProfileSchema = z
+export const adultOnboardingSchema = z
   .object({
+    certificateName: z
+      .string()
+      .trim()
+      .min(2, "Please enter the name to print on your certificates.")
+      .max(100, "Name must be under 100 characters."),
     country: z.string().trim().min(2, "Please select your country."),
     studentCategory: z.enum(STUDENT_CATEGORIES, {
       error: "Please select your student category.",
@@ -55,8 +111,21 @@ export const studentProfileSchema = z
         (val) => !val || /^[+\d\s()-]{7,20}$/.test(val),
         "Please enter a valid phone number."
       ),
-    isUnder18: z.boolean(),
-    parentalConsent: z.boolean(),
+    githubUsername: z
+      .string()
+      .trim()
+      .min(1, "Please enter your GitHub username.")
+      .max(39, "GitHub username must be 39 characters or fewer.")
+      .regex(
+        /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/,
+        "Please enter a valid GitHub username (letters, numbers, hyphens)."
+      ),
+    acceptTerms: z.boolean().refine((v) => v === true, {
+      message: "You must accept the Terms of Service.",
+    }),
+    acceptPrivacy: z.boolean().refine((v) => v === true, {
+      message: "You must accept the Privacy Policy.",
+    }),
   })
   .refine(
     (data) =>
@@ -66,11 +135,6 @@ export const studentProfileSchema = z
       message: "Please enter your field of study.",
       path: ["fieldOfStudy"],
     }
-  )
-  .refine((data) => !data.isUnder18 || data.parentalConsent, {
-    message:
-      "Parental or guardian consent confirmation is required for students under 18.",
-    path: ["parentalConsent"],
-  });
+  );
 
-export type StudentProfileInput = z.infer<typeof studentProfileSchema>;
+export type AdultOnboardingInput = z.infer<typeof adultOnboardingSchema>;

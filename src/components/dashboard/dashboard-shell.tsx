@@ -13,7 +13,6 @@ import {
 import { cn } from "@/lib/utils";
 import { YaxoraLogo } from "@/components/yaxora-logo";
 import { useDashboard } from "@/components/dashboard/dashboard-provider";
-import { DevStateSwitcher } from "@/components/dashboard/dev-state-switcher";
 
 interface SidebarItem {
   href: string;
@@ -26,7 +25,6 @@ interface SidebarItem {
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isDev = process.env.NODE_ENV !== "production";
   const { profile, enrollment, derived } = useDashboard();
 
   function isActive(href: string, exact: boolean): boolean {
@@ -53,6 +51,28 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       ? "coral"
       : "blue";
 
+  // Real-time profile completion percentage based on actual filled DB fields
+  const completionFields = [
+    profile.certificateName,
+    profile.gender,
+    profile.githubProfileUrl || profile.githubUsername,
+    profile.linkedinUrl,
+    profile.phone,
+    profile.state,
+    profile.studentCategory,
+    profile.educationLevel,
+    profile.fieldOfStudy,
+    profile.college,
+    profile.graduationYear,
+    profile.dateOfBirth,
+  ];
+  const filledCount = completionFields.filter(
+    (v) => typeof v === "string" && v.trim().length > 0
+  ).length;
+  const profileCompletionPct = Math.round(
+    (filledCount / completionFields.length) * 100
+  );
+
   const startItems: SidebarItem[] = [
     {
       href: "/dashboard",
@@ -65,8 +85,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       label: "Profile",
       icon: User,
       exact: false,
-      badge: "100%",
-      badgeTone: "neutral",
+      badge: `${profileCompletionPct}%`,
+      badgeTone: profileCompletionPct === 100 ? "green" : "neutral",
     },
   ];
 
@@ -319,7 +339,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </div>
       </nav>
 
-      {isDev && <DevStateSwitcher />}
+
     </div>
   );
 }

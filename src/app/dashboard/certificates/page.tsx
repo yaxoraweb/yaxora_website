@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight, Award, CheckCircle2, CreditCard, Lock } from "lucide-react";
 import { formatInr } from "@/content/plans";
 import { formatDisplayDate } from "@/lib/dates";
-import { PAST_MOCK_CERTIFICATES } from "@/lib/dashboard/mock-data";
 import { useDashboard } from "@/components/dashboard/dashboard-provider";
 import {
   DashboardErrorPanel,
@@ -115,42 +114,43 @@ export default function DashboardCertificatesPage() {
         </section>
       )}
 
-      {/* Past Certificates */}
-      <section aria-label="Past issued certificates" className="space-y-3">
+      {/* Issued Certificates (real DB records only) */}
+      <section aria-label="Issued certificates" className="space-y-3">
         <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#222222]">
-          Past certificates
+          Issued certificates
         </h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {PAST_MOCK_CERTIFICATES.map((cert) => (
-            <article
-              key={cert.id}
-              className="flex flex-col rounded-[16px] border border-[#E4DED7] bg-white p-5"
-            >
+        {enrollment?.certificate ? (
+          <div className="grid gap-4 md:grid-cols-2">
+            <article className="flex flex-col rounded-[16px] border border-[#E4DED7] bg-white p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#5A8A6B]/14 px-2.5 py-0.5 text-[11px] font-medium text-[#2F6141]">
                   <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                   <span>Issued</span>
                 </span>
                 <span className="font-mono text-[11.5px] text-[#6B655F]">
-                  {cert.id}
+                  {enrollment.certificate.id}
                 </span>
               </div>
               <h3 className="mt-3 text-[18px] font-semibold tracking-[-0.02em] text-[#222222]">
-                {cert.domainName} · {cert.durationDays} days
+                {enrollment.certificate.domainName} · {enrollment.certificate.durationDays} days
               </h3>
               <p className="mt-1 text-[13px] text-[#6B655F]">
-                {cert.tierName} tier · Issued {formatDisplayDate(cert.issueDate)}
+                {enrollment.certificate.tierName} tier · Issued {formatDisplayDate(enrollment.certificate.issueDate)}
               </p>
               <Link
-                href={`/verify/${cert.id}`}
+                href={`/verify/${enrollment.certificate.id}`}
                 className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-[#E4DED7] bg-[#FFF9F6] px-4 py-2 text-[13px] font-medium text-[#222222] transition-colors hover:border-[#5468C4]"
               >
                 <span>Verify record</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </article>
-          ))}
-        </div>
+          </div>
+        ) : (
+          <div className="rounded-[16px] border border-[#E4DED7] bg-white p-6 text-sm text-[#6B655F]">
+            No certificates have been issued yet. Your certificate will appear here once all required projects pass, payment is complete, and your end date arrives.
+          </div>
+        )}
       </section>
     </div>
   );

@@ -1,0 +1,143 @@
+{
+  "project_id": "DOP-02-T4",
+  "brief_version": "2.2",
+  "domain": "DevOps & Cloud",
+  "tier": "Intermediate",
+  "title": "Ticketing Service CI Pipeline",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "docker",
+      "podman",
+      "container",
+      "dockerfile",
+      "compose",
+      "github actions",
+      "ci",
+      "lint",
+      "test"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Ticketing service app with identifiable source code.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "app",
+            "description": "App source files in app/",
+            "type": "dir_non_empty",
+            "paths": [
+              "app/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Container orchestration config (Compose) defines service, ports.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "compose",
+            "description": "Compose file",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "docker/",
+              ""
+            ],
+            "extensions": [
+              ".yml",
+              ".yaml"
+            ],
+            "patterns": [
+              "services:"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "CI workflow triggers on push and pull_request.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "ci-trigger",
+            "description": "CI push/PR trigger",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              ".github/workflows/"
+            ],
+            "extensions": [
+              ".yml",
+              ".yaml"
+            ],
+            "patterns": [
+              "pull_request"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "CI workflow defines lint stage.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "ci-lint",
+            "description": "Lint step in CI",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              ".github/workflows/"
+            ],
+            "extensions": [
+              ".yml",
+              ".yaml"
+            ],
+            "patterns": [
+              "lint"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "CI workflow defines test and build stages.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "ci-test-build",
+            "description": "Test/build steps in CI",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              ".github/workflows/"
+            ],
+            "extensions": [
+              ".yml",
+              ".yaml"
+            ],
+            "patterns": [
+              "test|build"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

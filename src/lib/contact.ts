@@ -6,11 +6,19 @@ export interface ContactSubmissionPayload {
 }
 
 /**
- * Stub handler for contact form submissions.
- * TODO: Replace this stub with a Supabase insert or email service call.
+ * Submits a contact message to POST /api/contact (stored in public.contact_messages).
  */
 export async function submitContactMessage(
-  _payload: ContactSubmissionPayload
+  payload: ContactSubmissionPayload
 ): Promise<void> {
-  await new Promise((resolve) => setTimeout(resolve, 800));
+  const response = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const data = (await response.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(data?.error || "Unable to send your message right now.");
+  }
 }

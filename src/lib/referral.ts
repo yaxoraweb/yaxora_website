@@ -1,10 +1,5 @@
 export const REFERRAL_CODE_PATTERN = /^[A-Z0-9-]{4,20}$/;
 
-const MOCK_REFERRAL_CODES: Record<string, string> = {
-  "PARTNER-DEMO": "Demo Partner",
-  "FRIEND-2026": "A friend",
-};
-
 export function normalizeReferralCode(input: string): string {
   return input.trim().toUpperCase();
 }
@@ -13,6 +8,10 @@ export function isValidReferralCodePattern(code: string): boolean {
   return REFERRAL_CODE_PATTERN.test(normalizeReferralCode(code));
 }
 
+/**
+ * Validates a referral code server-side via POST /api/referrals/validate.
+ * Never exposes the full referral_codes table to the browser.
+ */
 export async function validateReferralCode(
   code: string
 ): Promise<{ valid: boolean; label?: string }> {
@@ -21,13 +20,16 @@ export async function validateReferralCode(
     return { valid: false };
   }
 
-  // TODO: replace with server-side validation
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  const response = await fetch("/api/referrals/validate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code: normalized }),
+  });
 
-  const label = MOCK_REFERRAL_CODES[normalized];
-  if (!label) {
+  if (!response.ok) {
     return { valid: false };
   }
 
-  return { valid: true, label };
+  const data = (await response.json()) as { valid: boolean; label?: string };
+  return data.valid ? { valid: true, label: data.label } : { valid: false };
 }

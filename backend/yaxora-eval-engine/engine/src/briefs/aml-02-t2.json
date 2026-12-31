@@ -1,0 +1,156 @@
+{
+  "project_id": "AML-02-T2",
+  "brief_version": "2.2",
+  "domain": "AI & ML",
+  "tier": "Intermediate",
+  "title": "Loan Default Prediction Model",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      "DATA.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "scikit-learn",
+      "sklearn",
+      "jupyter",
+      "model",
+      "train",
+      "test",
+      "accuracy",
+      "precision",
+      "recall",
+      "f1"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "DATA.md and loan default dataset present.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data-md",
+            "description": "DATA.md exists",
+            "type": "file_exists",
+            "paths": [
+              "DATA.md"
+            ]
+          },
+          {
+            "id": "data-dir",
+            "description": "Dataset in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Documented feature engineering process.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "fe",
+            "description": "Feature engineering transforms",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r"
+            ],
+            "patterns": [
+              "OneHotEncoder|StandardScaler|ColumnTransformer|Pipeline|get_dummies|mutate"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Trains at least three distinct classification models.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "models",
+            "description": "Multiple classifiers trained",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r"
+            ],
+            "patterns": [
+              "LogisticRegression|RandomForest|GradientBoosting|XGB|SVC|KNeighbors"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Committed model comparison report on same test split.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "compare",
+            "description": "Comparison metrics",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "reports/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "f1_score|classification_report|accuracy|precision|recall"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Documented findings identifying selected model.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "reports",
+            "description": "Report in reports/",
+            "type": "dir_non_empty",
+            "paths": [
+              "reports/"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -47,7 +47,10 @@ export default function RootLayout({
       lang="en"
       className={`${sans.variable} ${mono.variable} ${accent.variable}`}
     >
-      <body className="min-h-screen bg-[#FFF9F6] text-[#222222] antialiased selection:bg-[#FFE4D8] selection:text-[#222222]">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#FFF9F6] text-[#222222] antialiased selection:bg-[#FFE4D8] selection:text-[#222222]"
+      >
         {children}
       </body>
     </html>

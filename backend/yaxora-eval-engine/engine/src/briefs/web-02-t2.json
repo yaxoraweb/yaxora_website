@@ -1,0 +1,187 @@
+{
+  "project_id": "WEB-02-T2",
+  "brief_version": "2.2",
+  "domain": "Web Development",
+  "tier": "Intermediate",
+  "title": "Real Estate Property Listings Website",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "html",
+      "css",
+      "javascript",
+      "typescript",
+      "responsive",
+      "api",
+      "layout",
+      "flex",
+      "grid"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Listing page displays property cards from a free public API.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "api-cards",
+            "description": "Fetch API and property rendering",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "fetch\\(|axios|XMLHttpRequest",
+              "property|listing|price"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Property detail view displays selected property information.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "detail",
+            "description": "Detail view logic",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "detail|selected|modal|view"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Location and property-type filters applied to listings.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "filters",
+            "description": "Filter controls and logic",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "filter\\(|location|type|<select"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Visible loading, empty-result, and API-error states.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "states",
+            "description": "Loading, empty, and error state handling",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "loading|error|catch\\s*\\(|empty|no results"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Responsive layout across mobile, tablet, and desktop widths.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "responsive",
+            "description": "CSS media queries or responsive rules",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".css",
+              ".scss",
+              ".html"
+            ],
+            "patterns": [
+              "@media|grid|flex"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

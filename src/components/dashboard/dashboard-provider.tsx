@@ -5,15 +5,10 @@ import React, {
   useCallback,
   useContext,
   useMemo,
-  useState,
 } from "react";
+import { useRouter } from "next/navigation";
 import type { PlanDays } from "@/content/programProjects";
-import { getTodayIst } from "@/lib/dates";
-import {
-  buildEnrollmentForScenario,
-  MOCK_STUDENT_PROFILE,
-} from "@/lib/dashboard/mock-data";
-import { deriveEnrollmentState } from "@/lib/dashboard/rules";
+import type { LiveDashboardSnapshot } from "@/lib/dashboard/server-loader";
 import type {
   DashboardPreviewMode,
   DerivedEnrollmentState,
@@ -40,157 +35,44 @@ interface DashboardContextValue {
 
 const DashboardContext = createContext<DashboardContextValue | null>(null);
 
-export function DashboardProvider({ children }: { children: React.ReactNode }) {
-  const [previewMode, setPreviewModeState] =
-    useState<DashboardPreviewMode>("payment_due");
-  const [planDays, setPlanDaysState] = useState<PlanDays>(60);
-  const [profile, setProfile] = useState<StudentProfile>(MOCK_STUDENT_PROFILE);
-  const [customOverrides, setCustomOverrides] = useState<{
-    submittedProject?: { projectId: string; repoUrl: string; notes?: string };
-    paid?: boolean;
-  }>({});
+/**
+ * Live dashboard context backed strictly by server-loaded Supabase data
+ * queried under the student's own RLS session (never service_role).
+ * Zero mock data or dev preview scenarios.
+ */
+export function DashboardProvider({
+  initialSnapshot,
+  children,
+}: {
+  initialSnapshot: LiveDashboardSnapshot;
+  children: React.ReactNode;
+}) {
+  const router = useRouter();
 
-  const todayIst = useMemo(() => getTodayIst(), []);
+  const refresh = useCallback(() => {
+    router.refresh();
+  }, [router]);
 
-  const isLoading = previewMode === "loading";
-  const errorMessage =
-    previewMode === "error"
-      ? "We could not reach the dashboard records right now. Check your connection and try again."
-      : null;
-
-  const enrollment = useMemo<EnrollmentData | null>(() => {
-    if (previewMode === "loading" || previewMode === "error") return null;
-    const base = buildEnrollmentForScenario(
-      previewMode,
-      planDays,
-      "full-stack-development",
-      todayIst
-    );
-    if (!base) return null;
-
-    let next = base;
-
-    if (customOverrides.submittedProject) {
-      const { projectId, repoUrl, notes } = customOverrides.submittedProject;
-      next = {
-        ...next,
-        projects: next.projects.map((p) => {
-          if (p.id !== projectId) return p;
-          return {
-            ...p,
-            latestStatus: "under_evaluation",
-            submissions: [
-              ...p.submissions,
-              {
-                id: `sub-${p.id}-${p.submissions.length + 1}`,
-                attempt: p.submissions.length + 1,
-                repoUrl,
-                notes,
-                submittedAtIst: todayIst,
-                submittedTimeLabel: "Just now (IST)",
-                inTime: true,
-              },
-            ],
-          };
-        }),
-      };
-    }
-
-    if (customOverrides.paid) {
-      next = {
-        ...next,
-        paymentStatus: "paid",
-        paymentReference: "PAY-MOCK-CONFIRMED",
-      };
-    }
-
-    if (next.certificate) {
-      next = {
-        ...next,
-        certificate: {
-          ...next.certificate,
-          recipientName: profile.certificateName,
-        },
-      };
-    }
-
-    return next;
-  }, [previewMode, planDays, todayIst, customOverrides, profile.certificateName]);
-
-  const derived = useMemo(
-    () => deriveEnrollmentState(enrollment, todayIst),
-    [enrollment, todayIst]
-  );
-
-  const setPreviewMode = useCallback((mode: DashboardPreviewMode) => {
-    setCustomOverrides({});
-    setPreviewModeState(mode);
-  }, []);
-
-  const setPlanDays = useCallback((days: PlanDays) => {
-    setCustomOverrides({});
-    setPlanDaysState(days);
-  }, []);
-
-  const retryLoad = useCallback(() => {
-    setCustomOverrides({});
-    setPreviewModeState("payment_due");
-  }, []);
-
-  const updateProfileCertificateName = useCallback((name: string) => {
-    setProfile((prev) => ({ ...prev, certificateName: name.trim() || prev.fullName }));
-  }, []);
-
-  const recordMockSubmission = useCallback(
-    (projectId: string, repoUrl: string, notes?: string) => {
-      setCustomOverrides((prev) => ({
-        ...prev,
-        submittedProject: { projectId, repoUrl, notes },
-      }));
-    },
-    []
-  );
-
-  const recordMockPaymentSuccess = useCallback(() => {
-    setCustomOverrides((prev) => ({
-      ...prev,
-      paid: true,
-    }));
-  }, []);
+  const noop = useCallback(() => {}, []);
 
   const value = useMemo<DashboardContextValue>(
     () => ({
-      previewMode,
-      planDays,
-      todayIst,
-      isLoading,
-      errorMessage,
-      profile,
-      enrollment,
-      derived,
-      setPreviewMode,
-      setPlanDays,
-      retryLoad,
-      updateProfileCertificateName,
-      recordMockSubmission,
-      recordMockPaymentSuccess,
+      previewMode: initialSnapshot.derived.primaryState,
+      planDays: (initialSnapshot.enrollment?.planDays ?? 15) as PlanDays,
+      todayIst: initialSnapshot.todayIst,
+      isLoading: false,
+      errorMessage: null,
+      profile: initialSnapshot.profile,
+      enrollment: initialSnapshot.enrollment,
+      derived: initialSnapshot.derived,
+      setPreviewMode: noop,
+      setPlanDays: noop,
+      retryLoad: refresh,
+      updateProfileCertificateName: refresh,
+      recordMockSubmission: refresh,
+      recordMockPaymentSuccess: refresh,
     }),
-    [
-      previewMode,
-      planDays,
-      todayIst,
-      isLoading,
-      errorMessage,
-      profile,
-      enrollment,
-      derived,
-      setPreviewMode,
-      setPlanDays,
-      retryLoad,
-      updateProfileCertificateName,
-      recordMockSubmission,
-      recordMockPaymentSuccess,
-    ]
+    [initialSnapshot, noop, refresh]
   );
 
   return (

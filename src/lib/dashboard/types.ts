@@ -129,11 +129,21 @@ export interface EnrollmentData {
 export interface StudentProfile {
   fullName: string;
   certificateName: string;
+  studentCode: string;
   email: string;
   phone: string;
+  country: string;
+  state: string;
+  gender: "male" | "female" | "prefer_not_to_say" | "";
+  studentCategory: string;
+  educationLevel: string;
+  fieldOfStudy: string;
   college: string;
   graduationYear: string;
   githubUsername: string;
+  githubProfileUrl: string;
+  linkedinUrl: string;
+  dateOfBirth: string;
 }
 
 export interface DerivedProjectState {

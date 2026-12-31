@@ -1,0 +1,148 @@
+{
+  "project_id": "AGT-02-T4",
+  "brief_version": "2.2",
+  "domain": "AI Agents",
+  "tier": "Intermediate",
+  "title": "Sales Operations Assistant",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "ollama",
+      "pydantic",
+      "zod",
+      "json",
+      "schema",
+      "llm",
+      "prompt",
+      "tool",
+      "agent"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Synthetic sales records with >=5 orders.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "sales-data",
+            "description": "Sales data in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Order lookup tool returns order details or not-found.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "lookup",
+            "description": "Order lookup tool",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "order_id|lookup|not found"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Sales summary tool calculates order count and total revenue.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "summary",
+            "description": "Sales summary tool",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "revenue|summary|date"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Agent routes between lookup and summary tools.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "routing",
+            "description": "Tool calling flow",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "tool_calls|tools=|ollama"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Response validated against schema with answer and tool_used.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "schema",
+            "description": "Schema validation with answer & tool_used",
+            "type": "pattern_all",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "answer",
+              "tool_used"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

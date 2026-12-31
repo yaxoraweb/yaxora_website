@@ -1,0 +1,190 @@
+{
+  "project_id": "FSD-01-T3",
+  "brief_version": "2.2",
+  "domain": "Full Stack Development",
+  "tier": "Beginner",
+  "title": "Learning Management Course Manager",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "react",
+      "vue",
+      "angular",
+      "express",
+      "fastapi",
+      "django",
+      "sqlite",
+      "postgres",
+      "mysql",
+      "api",
+      "auth"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "UI displays course list with title, instructor, duration, and level.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "fe-files",
+            "description": "Frontend source files exist",
+            "type": "dir_non_empty",
+            "paths": [
+              "frontend/src",
+              "frontend"
+            ]
+          },
+          {
+            "id": "course-list",
+            "description": "Course list rendering",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "frontend/"
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "course",
+              "instructor|duration|level"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "UI provides course create, edit, and delete controls.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "course-crud",
+            "description": "Course form/handlers",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "frontend/"
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "<form|onSubmit|handleSubmit",
+              "delete|edit|update"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "REST API implements GET, POST, PUT, DELETE /api/courses.",
+      "rule": {
+        "minMatches": 2,
+        "checks": [
+          {
+            "id": "get",
+            "description": "GET courses route",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "\\.get\\(|@app\\.get|@router\\.get"
+            ]
+          },
+          {
+            "id": "post",
+            "description": "POST courses route",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "\\.post\\(|@app\\.post|@router\\.post"
+            ]
+          },
+          {
+            "id": "put-del",
+            "description": "PUT/DELETE courses route",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "\\.put\\(|\\.delete\\(|@app\\.put|@app\\.delete"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Database stores Course entity with CRUD persistence.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "course-db",
+            "description": "Course schema/table",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py",
+              ".sql"
+            ],
+            "patterns": [
+              "CREATE TABLE.*courses?|class Course",
+              "instructor|duration_hours|level"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

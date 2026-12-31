@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, LayoutGrid, Menu, X } from "lucide-react";
+import { ChevronDown, LayoutGrid, Menu, User, X } from "lucide-react";
 import { YaxoraLogo } from "@/components/yaxora-logo";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
@@ -128,8 +128,8 @@ export function Navbar() {
     setOpenDropdown((prev) => (prev === id ? null : id));
   };
 
-  const authHref = isLoggedIn ? "/dashboard" : "/login";
-  const authLabel = isLoggedIn ? "Dashboard" : "Sign In";
+  const authHref = isLoggedIn ? "/dashboard/profile" : "/login";
+  const authLabel = isLoggedIn ? "Profile" : "Sign In";
 
   return (
     <header className="sticky top-0 z-50 w-full px-4 pt-3 sm:px-6 sm:pt-4">
@@ -290,12 +290,32 @@ export function Navbar() {
               </span>
             </Link>
 
-            <Link
-              href={authHref}
-              className="hidden rounded-full px-4 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F6F1EC] hover:text-[#FF7448] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7448] sm:inline-flex"
-            >
-              {authLabel}
-            </Link>
+            {isLoggedIn ? (
+              <Link
+                href="/dashboard/profile"
+                title="Profile & Student ID"
+                aria-label="Open profile and student ID card"
+                className="group relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4DED7] bg-[#FFF9F6] text-[#222222] transition-colors hover:border-[#222222] hover:bg-[#222222] hover:text-[#FFF9F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222222]"
+              >
+                <User
+                  className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-105"
+                  aria-hidden="true"
+                />
+                <span
+                  role="tooltip"
+                  className="pointer-events-none absolute top-full right-0 mt-2.5 whitespace-nowrap rounded-lg border border-[#E4DED7] bg-white px-2.5 py-1 text-xs font-medium text-[#222222] opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                >
+                  Profile
+                </span>
+              </Link>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden rounded-full px-4 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F6F1EC] hover:text-[#FF7448] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7448] sm:inline-flex"
+              >
+                Sign In
+              </Link>
+            )}
 
             {/* Mobile Menu Toggle */}
             <button

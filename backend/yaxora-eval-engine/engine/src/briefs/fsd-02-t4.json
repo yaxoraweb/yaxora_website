@@ -1,0 +1,197 @@
+{
+  "project_id": "FSD-02-T4",
+  "brief_version": "2.2",
+  "domain": "Full Stack Development",
+  "tier": "Intermediate",
+  "title": "Event Ticketing User Portal",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "react",
+      "vue",
+      "angular",
+      "express",
+      "fastapi",
+      "django",
+      "sqlite",
+      "postgres",
+      "mysql",
+      "api",
+      "auth"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Registration and login UI with error messages.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "fe-files",
+            "description": "Frontend source files exist",
+            "type": "dir_non_empty",
+            "paths": [
+              "frontend/src",
+              "frontend"
+            ]
+          },
+          {
+            "id": "auth-ui",
+            "description": "Auth UI",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "frontend/"
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "login|register|password"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Salted adaptive password hashing and token/session auth.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "hash-auth",
+            "description": "Password hashing & auth middleware",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "bcrypt|argon2|scrypt|jwt|session|middleware"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Personal ticket dashboard displaying ticket details.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "ticket-ui",
+            "description": "Ticket dashboard UI",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "frontend/"
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "ticket",
+              "event|venue|quantity"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "REST API defines register, login, and tickets endpoints.",
+      "rule": {
+        "minMatches": 2,
+        "checks": [
+          {
+            "id": "auth-api",
+            "description": "Auth endpoints",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "register|login"
+            ]
+          },
+          {
+            "id": "ticket-api",
+            "description": "Tickets endpoint",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "tickets?"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Database associates tickets with owning user.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "ownership",
+            "description": "User ownership on tickets",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py",
+              ".sql"
+            ],
+            "patterns": [
+              "user_id|owner_id|userId"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "project_id": "CYB-02-T4",
+  "brief_version": "2.2",
+  "domain": "Cybersecurity",
+  "tier": "Intermediate",
+  "title": "Payments Merchant Portal Security Remediation",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      "FLAWS.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "vulnerability",
+      "xss",
+      "hash",
+      "auth",
+      "injection",
+      "security",
+      "fix",
+      "express",
+      "flask",
+      "django"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Separate vulnerable-version/ and fixed-version/ apps.",
+      "rule": {
+        "minMatches": 2,
+        "checks": [
+          {
+            "id": "vuln",
+            "description": "vulnerable-version/ populated",
+            "type": "dir_non_empty",
+            "paths": [
+              "vulnerable-version/"
+            ]
+          },
+          {
+            "id": "fixed",
+            "description": "fixed-version/ populated",
+            "type": "dir_non_empty",
+            "paths": [
+              "fixed-version/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Fixed version enforces authentication.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "auth",
+            "description": "Authentication middleware/check",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "fixed-version/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "auth|session|token|jwt|401"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Fixed version restricts cross-merchant access (authorization).",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "authz",
+            "description": "Merchant ownership check",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "fixed-version/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "merchant_id|merchantId|403|forbidden"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Fixed version safely handles output to prevent XSS.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "xss",
+            "description": "XSS encoding/sanitization",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "fixed-version/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py",
+              ".html"
+            ],
+            "patterns": [
+              "escape|sanitize|textContent|encode"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "FLAWS.md documents auth bypass, IDOR, and XSS.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "flaws",
+            "description": "FLAWS.md exists",
+            "type": "file_exists",
+            "paths": [
+              "FLAWS.md"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

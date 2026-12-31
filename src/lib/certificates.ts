@@ -12,7 +12,7 @@ export interface CertificateRecord {
   startDate: string;
   endDate: string;
   issueDate: string;
-  isSampleData: true;
+  isSampleData?: boolean;
 }
 
 export type CertificateLookupResult =
@@ -26,7 +26,7 @@ export type CertificateLookupResult =
       domain: string;
       revokedDate: string;
       reason: string;
-      isSampleData: true;
+      isSampleData?: boolean;
     }
   | {
       status: "not_found";
@@ -88,65 +88,27 @@ export const SAMPLE_CERTIFICATE_IDS = [
   { id: "YX-26-ERRR-2222", label: "Error sample" },
 ] as const;
 
-const MOCK_DELAY_MS = 520;
-
-const VERIFIED_RECORDS: Record<string, CertificateRecord> = {
-  "YX-26-7K4M-9QXD": {
-    id: "YX-26-7K4M-9QXD",
-    recipientName: "Ananya Rao",
-    domain: "Full Stack Development",
-    duration: "60 days",
-    tier: "Advanced+",
-    startDate: "12 Jan 2026",
-    endDate: "12 Mar 2026",
-    issueDate: "15 Mar 2026",
-    isSampleData: true,
-  },
-};
-
-const REVOKED_RECORDS: Record<
-  string,
-  { id: string; domain: string; revokedDate: string; reason: string }
-> = {
-  "YX-26-3HWT-6PNB": {
-    id: "YX-26-3HWT-6PNB",
-    domain: "Web Development",
-    revokedDate: "20 Apr 2026",
-    reason: "Withdrawn at issuer request (sample record).",
-  },
-};
-
 /**
- * Single data-access boundary for certificate verification.
- * Currently mocked with a short delay — replace internals with real registry lookup later.
+ * Public certificate verification lookup via GET /api/verify/[certificateId]
+ * backed by the SECURITY DEFINER RPC public.verify_certificate().
  */
 export async function getCertificate(
   rawId: string
 ): Promise<CertificateLookupResult> {
   const id = rawId.trim().toUpperCase();
 
-  await new Promise((resolve) => setTimeout(resolve, MOCK_DELAY_MS));
+  try {
+    const response = await fetch(`/api/verify/${encodeURIComponent(id)}`, {
+      method: "GET",
+      cache: "no-store",
+    });
 
-  if (id === "YX-26-ERRR-2222") {
+    if (!response.ok) {
+      return { status: "error", id };
+    }
+
+    return (await response.json()) as CertificateLookupResult;
+  } catch {
     return { status: "error", id };
   }
-
-  const verified = VERIFIED_RECORDS[id];
-  if (verified) {
-    return { status: "verified", certificate: verified };
-  }
-
-  const revoked = REVOKED_RECORDS[id];
-  if (revoked) {
-    return {
-      status: "revoked",
-      id: revoked.id,
-      domain: revoked.domain,
-      revokedDate: revoked.revokedDate,
-      reason: revoked.reason,
-      isSampleData: true,
-    };
-  }
-
-  return { status: "not_found", id };
 }

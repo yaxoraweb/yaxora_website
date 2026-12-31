@@ -1,0 +1,131 @@
+{
+  "project_id": "WEB-01-T3",
+  "brief_version": "2.2",
+  "domain": "Web Development",
+  "tier": "Beginner",
+  "title": "Online Course Catalogue Website",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "html",
+      "css",
+      "javascript",
+      "typescript",
+      "responsive",
+      "api",
+      "layout",
+      "flex",
+      "grid"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Displays header, introductory banner, course catalogue, and footer.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "structure",
+            "description": "HTML semantic sections",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".html",
+              ".jsx",
+              ".tsx"
+            ],
+            "patterns": [
+              "<header|<footer|banner|catalogue|catalog"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Displays at least six course cards with details.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "cards",
+            "description": "Course cards markup",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".html",
+              ".js",
+              ".jsx",
+              ".tsx"
+            ],
+            "patterns": [
+              "course|instructor|duration|level"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Responsive grid/columns for 360px, 768px, and 1280px widths.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "media",
+            "description": "CSS media queries",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".css",
+              ".scss"
+            ],
+            "patterns": [
+              "@media|grid-template-columns|flex"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Defined typography, spacing, colours, and no overflow.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "styles",
+            "description": "CSS styling rules",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".css",
+              ".scss"
+            ],
+            "patterns": [
+              "font-family|color:|background|padding|margin"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

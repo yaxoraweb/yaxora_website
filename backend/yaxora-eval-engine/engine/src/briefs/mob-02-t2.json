@@ -1,0 +1,160 @@
+{
+  "project_id": "MOB-02-T2",
+  "brief_version": "2.2",
+  "domain": "Mobile App Development",
+  "tier": "Intermediate",
+  "title": "Delivery Tracker Mobile Application",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "react native",
+      "expo",
+      "flutter",
+      "dart",
+      "state",
+      "screen",
+      "navigation",
+      "api"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Separate delivery-list and delivery-detail screens with navigation.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "nav",
+            "description": "Screen navigation",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "navigate|Navigator|createNativeStackNavigator|Stack\\.Screen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Delivery list fetches and displays records from public API.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "api",
+            "description": "API fetch logic",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "fetch\\(|axios|http\\.get"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Delivery detail screen shows tracking, status, origin, destination.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "detail",
+            "description": "Detail screen fields",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "origin|destination|tracking|status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Visible loading, empty, and API-error states.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "states",
+            "description": "Loading/error/empty states",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "loading|ActivityIndicator|CircularProgressIndicator|error"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "README documents API source and setup instructions.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "readme",
+            "description": "README.md exists",
+            "type": "file_exists",
+            "paths": [
+              "README.md"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

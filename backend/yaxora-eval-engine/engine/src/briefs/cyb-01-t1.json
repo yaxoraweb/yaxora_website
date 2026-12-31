@@ -1,0 +1,104 @@
+{
+  "project_id": "CYB-01-T1",
+  "brief_version": "2.2",
+  "domain": "Cybersecurity",
+  "tier": "Beginner",
+  "title": "Online Retail Password Security Auditor",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "bash",
+      "powershell",
+      "password",
+      "audit",
+      "rule",
+      "report",
+      "security"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Script checks password length (>=12), upper, lower, digit, special char.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "rules",
+            "description": "Password strength checks",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "scripts/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "len\\(.*12|isupper|islower|isdigit|re\\.search|12"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Synthetic account records with account_id and password.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data",
+            "description": "Synthetic account data in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Committed audit report without exposing passwords.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "reports",
+            "description": "Audit report in reports/",
+            "type": "dir_non_empty",
+            "paths": [
+              "reports/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "README documents audit rules, input format, and run command.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "readme",
+            "description": "README.md exists",
+            "type": "file_exists",
+            "paths": [
+              "README.md"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

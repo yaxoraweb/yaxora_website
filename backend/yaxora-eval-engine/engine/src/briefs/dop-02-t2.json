@@ -1,0 +1,151 @@
+{
+  "project_id": "DOP-02-T2",
+  "brief_version": "2.2",
+  "domain": "DevOps & Cloud",
+  "tier": "Intermediate",
+  "title": "Invoice Service CI Pipeline",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "docker",
+      "podman",
+      "container",
+      "dockerfile",
+      "compose",
+      "github actions",
+      "ci",
+      "lint",
+      "test"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Invoice Service application with synthetic invoices.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "app",
+            "description": "App source files in app/",
+            "type": "dir_non_empty",
+            "paths": [
+              "app/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Automated tests covering invoice logic.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "tests",
+            "description": "Test files or assertions",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "tests/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "describe\\(|test\\(|it\\(|def test_|assert"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Linting configuration present.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "lint",
+            "description": "Lint config or script",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              ""
+            ],
+            "extensions": [
+              ".json",
+              ".js",
+              ".yml",
+              ".yaml",
+              ".toml",
+              ".cfg"
+            ],
+            "patterns": [
+              "eslint|ruff|flake8|pylint|lint"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Dockerfile and Compose orchestration config present.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "compose",
+            "description": "Compose services config",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "docker/",
+              ""
+            ],
+            "extensions": [
+              ".yml",
+              ".yaml"
+            ],
+            "patterns": [
+              "services:"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "CI workflow with lint, test, and build stages.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "ci",
+            "description": "GitHub Actions CI workflow",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              ".github/workflows/"
+            ],
+            "extensions": [
+              ".yml",
+              ".yaml"
+            ],
+            "patterns": [
+              "jobs:"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

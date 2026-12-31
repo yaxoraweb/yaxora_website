@@ -1,0 +1,122 @@
+{
+  "project_id": "DOP-01-T1",
+  "brief_version": "2.2",
+  "domain": "DevOps & Cloud",
+  "tier": "Beginner",
+  "title": "Inventory Service Containerization",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "docker",
+      "podman",
+      "container",
+      "dockerfile",
+      "compose",
+      "github actions",
+      "ci",
+      "lint",
+      "test"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Inventory Service app with >=5 predefined synthetic items.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "app",
+            "description": "App source files in app/",
+            "type": "dir_non_empty",
+            "paths": [
+              "app/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Application source has identifiable entry point.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "entry",
+            "description": "Entry point/server",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py",
+              ".go"
+            ],
+            "patterns": [
+              "listen|createServer|FastAPI|Flask|app\\.run|uvicorn"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Container configuration (Dockerfile/Containerfile) with FROM, COPY, CMD.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "dockerfile",
+            "description": "Dockerfile instructions",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "docker/",
+              "app/",
+              ""
+            ],
+            "extensions": [
+              "Dockerfile",
+              "Containerfile",
+              ""
+            ],
+            "patterns": [
+              "FROM\\s+"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "README documents build, run, and access instructions.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "readme-docker",
+            "description": "Docker commands in README",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "README.md"
+            ],
+            "extensions": [
+              ".md"
+            ],
+            "patterns": [
+              "docker build|podman build|docker run"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "project_id": "WEB-01-T1",
+  "brief_version": "2.2",
+  "domain": "Web Development",
+  "tier": "Beginner",
+  "title": "SaaS Product Marketing Website",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "html",
+      "css",
+      "javascript",
+      "typescript",
+      "responsive",
+      "api",
+      "layout",
+      "flex",
+      "grid"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Page contains Header, Hero, Features, Pricing, FAQ, and Footer.",
+      "rule": {
+        "minMatches": 2,
+        "checks": [
+          {
+            "id": "html-file",
+            "description": "HTML entry file exists",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".html"
+            ],
+            "patterns": [
+              "<header|<nav|<main|<footer"
+            ]
+          },
+          {
+            "id": "sections",
+            "description": "Marketing sections present",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".html",
+              ".jsx",
+              ".tsx"
+            ],
+            "patterns": [
+              "features?|pricing|faq"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Hero CTA links to Pricing; Features lists three features.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "cta-features",
+            "description": "CTA link and features content",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".html",
+              ".jsx",
+              ".tsx"
+            ],
+            "patterns": [
+              "#pricing|href=|feature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Pricing shows Starter, Professional, Business; FAQ has 3 Q&As.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "pricing-faq",
+            "description": "Pricing plans and FAQ",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".html",
+              ".jsx",
+              ".tsx"
+            ],
+            "patterns": [
+              "starter|professional|business|faq|question"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Responsive layout with breakpoints and no horizontal overflow.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "responsive",
+            "description": "CSS media queries or responsive layout",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".css",
+              ".scss",
+              ".html"
+            ],
+            "patterns": [
+              "@media|grid-template|flex-wrap|max-width"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

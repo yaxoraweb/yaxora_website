@@ -1,0 +1,126 @@
+{
+  "project_id": "AGT-01-T1",
+  "brief_version": "2.2",
+  "domain": "AI Agents",
+  "tier": "Beginner",
+  "title": "Customer Support Triage Agent",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "ollama",
+      "pydantic",
+      "zod",
+      "json",
+      "schema",
+      "llm",
+      "prompt",
+      "tool",
+      "agent"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Triage schema defines customer_message, intent, priority, summary, assigned_queue.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "schema-fields",
+            "description": "Schema fields present",
+            "type": "pattern_all",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "intent",
+              "priority",
+              "summary",
+              "assigned_queue"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Agent prompt instructs LLM to classify messages into JSON.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "prompt",
+            "description": "LLM prompt and client call",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "ollama|chat|generate|system|prompt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Validation function parses JSON against triage schema and rejects invalid output.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "validate",
+            "description": "Pydantic or Zod validation",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "BaseModel|model_validate|ValidationError|zod|safeParse|parse"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "At least three committed sample messages with valid triage JSON outputs.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "examples",
+            "description": "Sample outputs in examples/",
+            "type": "dir_non_empty",
+            "paths": [
+              "examples/",
+              "data/"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

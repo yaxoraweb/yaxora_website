@@ -1,0 +1,132 @@
+{
+  "project_id": "MOB-01-T1",
+  "brief_version": "2.2",
+  "domain": "Mobile App Development",
+  "tier": "Beginner",
+  "title": "Fitness & Wellness Daily Tracker",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "react native",
+      "expo",
+      "flutter",
+      "dart",
+      "state",
+      "screen",
+      "navigation",
+      "api"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Single screen with input, list, and daily summary sections.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "app-files",
+            "description": "Mobile app source files exist",
+            "type": "dir_non_empty",
+            "paths": [
+              "app/",
+              "src/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Activity entry has name, duration, date, and notes.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "fields",
+            "description": "Activity fields defined",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "duration|minutes|activity|notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Input controls and save action add record to local state.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "state",
+            "description": "Local state management",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "useState|setState|TextInput|TextField"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Displays entries and calculates total duration in minutes.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "total",
+            "description": "Total duration calculation & list",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "reduce\\(|FlatList|ListView|\\.map\\(|total"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "project_id": "AML-01-T3",
+  "brief_version": "2.2",
+  "domain": "AI & ML",
+  "tier": "Beginner",
+  "title": "Marketing Campaign Response Prediction Model",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      "DATA.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "scikit-learn",
+      "sklearn",
+      "jupyter",
+      "model",
+      "train",
+      "test",
+      "accuracy",
+      "precision",
+      "recall",
+      "f1"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "DATA.md and dataset present.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data-md",
+            "description": "DATA.md exists",
+            "type": "file_exists",
+            "paths": [
+              "DATA.md"
+            ]
+          },
+          {
+            "id": "data-dir",
+            "description": "Dataset in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Training code loads dataset, separates features/target, trains classifier.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "train",
+            "description": "Classification training",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r"
+            ],
+            "patterns": [
+              "train_test_split|fit\\(|LogisticRegression|RandomForest"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Saved model artifact produced by training.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "models-dir",
+            "description": "Saved model in models/",
+            "type": "dir_non_empty",
+            "paths": [
+              "models/"
+            ]
+          },
+          {
+            "id": "save",
+            "description": "Model serialization",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r"
+            ],
+            "patterns": [
+              "joblib\\.dump|pickle\\.dump|saveRDS"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Committed metrics report with accuracy, precision, recall, confusion matrix.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "metrics",
+            "description": "Metrics & confusion matrix",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "reports/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "confusion_matrix|accuracy|precision|recall"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

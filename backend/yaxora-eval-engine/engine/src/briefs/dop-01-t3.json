@@ -1,0 +1,124 @@
+{
+  "project_id": "DOP-01-T3",
+  "brief_version": "2.2",
+  "domain": "DevOps & Cloud",
+  "tier": "Beginner",
+  "title": "Learning Platform Containerization",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "docker",
+      "podman",
+      "container",
+      "dockerfile",
+      "compose",
+      "github actions",
+      "ci",
+      "lint",
+      "test"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Learning platform app with identifiable source files.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "app",
+            "description": "App source files in app/",
+            "type": "dir_non_empty",
+            "paths": [
+              "app/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Container config with FROM, dependencies, and CMD/ENTRYPOINT.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "dockerfile",
+            "description": "Dockerfile FROM instruction",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "docker/",
+              "app/",
+              ""
+            ],
+            "extensions": [
+              "Dockerfile",
+              "Containerfile",
+              ""
+            ],
+            "patterns": [
+              "FROM\\s+"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Container config specifies WORKDIR and EXPOSE.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "workdir-expose",
+            "description": "WORKDIR and EXPOSE",
+            "type": "pattern_all",
+            "pathPrefixes": [
+              "docker/",
+              "app/",
+              ""
+            ],
+            "extensions": [
+              "Dockerfile",
+              "Containerfile",
+              ""
+            ],
+            "patterns": [
+              "WORKDIR",
+              "EXPOSE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "README documents container build and start commands.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "readme-docker",
+            "description": "Docker instructions in README",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "README.md"
+            ],
+            "extensions": [
+              ".md"
+            ],
+            "patterns": [
+              "docker build|podman build|docker run"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

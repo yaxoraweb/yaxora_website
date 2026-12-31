@@ -1,0 +1,17 @@
+{
+  "name": "yaxora-eval-engine",
+  "version": "1.0.0",
+  "description": "Lightweight, zero-AI deterministic project evaluation engine for YAXORA",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/server.js",
+    "serve": "tsc && node dist/src/server.js",
+    "test": "tsc && node --test dist/tests/*.test.js",
+    "eval": "tsc && node dist/src/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

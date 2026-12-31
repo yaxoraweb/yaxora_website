@@ -1,0 +1,113 @@
+{
+  "project_id": "CYB-01-T3",
+  "brief_version": "2.2",
+  "domain": "Cybersecurity",
+  "tier": "Beginner",
+  "title": "SaaS Admin Dashboard Password Auditor",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "bash",
+      "powershell",
+      "password",
+      "audit",
+      "rule",
+      "report",
+      "security"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Synthetic SaaS admin records (>=10 entries).",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data",
+            "description": "Synthetic admin data in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Audit script checks length, upper, lower, digit, special char.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "rules",
+            "description": "Password audit rules",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "scripts/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "len\\(.*12|isupper|islower|isdigit|re\\.search|12"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Identifies passing/failing accounts and failed rules.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "logic",
+            "description": "Pass/fail classification",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "scripts/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "fail|pass|weak|rule"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Committed audit report in reports/.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "reports",
+            "description": "Audit report in reports/",
+            "type": "dir_non_empty",
+            "paths": [
+              "reports/"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

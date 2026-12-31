@@ -1,0 +1,158 @@
+{
+  "project_id": "DSC-02-T2",
+  "brief_version": "2.2",
+  "domain": "Data Science & Analytics",
+  "tier": "Intermediate",
+  "title": "Retail Sales and Inventory Analysis",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      "DATA.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "pandas",
+      "polars",
+      "jupyter",
+      "matplotlib",
+      "plotly",
+      "dataset",
+      "missing",
+      "chart",
+      "r"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "DATA.md and retail dataset present.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data-md",
+            "description": "DATA.md exists",
+            "type": "file_exists",
+            "paths": [
+              "DATA.md"
+            ]
+          },
+          {
+            "id": "data-dir",
+            "description": "Dataset file in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Notebook/script documents structure, dtypes, missing values, summaries.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "eda-init",
+            "description": "Dataset inspection",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "info\\(|dtypes|describe\\(|isna|isnull"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Exploratory analysis answers at least four analytical questions.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "eda-q",
+            "description": "Groupby/aggregation analysis",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "groupby|pivot_table|sort_values|agg\\("
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "At least three labelled charts derived from dataset.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "charts",
+            "description": "Charting code or image outputs",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "reports/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".md"
+            ],
+            "patterns": [
+              "matplotlib|seaborn|plotly|ggplot|\\.png|plt\\."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Written insights report with findings.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "reports-dir",
+            "description": "Insights report in reports/",
+            "type": "dir_non_empty",
+            "paths": [
+              "reports/"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

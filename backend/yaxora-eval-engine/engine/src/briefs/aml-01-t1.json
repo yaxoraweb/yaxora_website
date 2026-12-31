@@ -1,0 +1,142 @@
+{
+  "project_id": "AML-01-T1",
+  "brief_version": "2.2",
+  "domain": "AI & ML",
+  "tier": "Beginner",
+  "title": "Customer Churn Prediction Model",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      "DATA.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "scikit-learn",
+      "sklearn",
+      "jupyter",
+      "model",
+      "train",
+      "test",
+      "accuracy",
+      "precision",
+      "recall",
+      "f1"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "DATA.md and dataset meeting tier spec.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data-md",
+            "description": "DATA.md exists",
+            "type": "file_exists",
+            "paths": [
+              "DATA.md"
+            ]
+          },
+          {
+            "id": "data-dir",
+            "description": "Dataset in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Documents target and features used for churn prediction.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "target-features",
+            "description": "Target/feature separation",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "churn|target|y\\s*=|train_test_split"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Training notebook/script splits data and trains classification model.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "train",
+            "description": "Model training",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r"
+            ],
+            "patterns": [
+              "fit\\(|LogisticRegression|RandomForest|DecisionTree|train\\("
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Committed metrics report with accuracy, precision, recall, F1.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "metrics",
+            "description": "Evaluation metrics",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "reports/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "accuracy|precision|recall|f1_score|classification_report"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

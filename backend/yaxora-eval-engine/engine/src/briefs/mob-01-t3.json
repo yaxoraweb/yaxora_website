@@ -1,0 +1,132 @@
+{
+  "project_id": "MOB-01-T3",
+  "brief_version": "2.2",
+  "domain": "Mobile App Development",
+  "tier": "Beginner",
+  "title": "Field Service Appointment Scheduler",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "react native",
+      "expo",
+      "flutter",
+      "dart",
+      "state",
+      "screen",
+      "navigation",
+      "api"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Single screen with customer, address, type, date, time, notes.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "app-files",
+            "description": "App source files exist",
+            "type": "dir_non_empty",
+            "paths": [
+              "app/",
+              "src/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Displays appointment records.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "list",
+            "description": "Appointment list rendering",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "FlatList|ListView|\\.map\\(|appointment"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Create appointment stored in local state.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "state",
+            "description": "Local state creation",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "useState|setState|TextInput|TextField"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Edit and delete appointments in local state.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "edit-del",
+            "description": "Edit and delete handlers",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "delete|remove|edit|update|filter\\("
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

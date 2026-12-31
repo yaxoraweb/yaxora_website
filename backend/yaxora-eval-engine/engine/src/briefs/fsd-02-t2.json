@@ -1,0 +1,265 @@
+{
+  "project_id": "FSD-02-T2",
+  "brief_version": "2.2",
+  "domain": "Full Stack Development",
+  "tier": "Intermediate",
+  "title": "Invoice and Expense Management System",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "react",
+      "vue",
+      "angular",
+      "express",
+      "fastapi",
+      "django",
+      "sqlite",
+      "postgres",
+      "mysql",
+      "api",
+      "auth"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Registration and login UI with email, password, and error states.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "fe-files",
+            "description": "Frontend source files exist",
+            "type": "dir_non_empty",
+            "paths": [
+              "frontend/src",
+              "frontend"
+            ]
+          },
+          {
+            "id": "auth-ui",
+            "description": "Auth form/UI present",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "frontend/"
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "login|sign.?in",
+              "register|sign.?up",
+              "password"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Password hashing and token/session authentication middleware.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "hash",
+            "description": "Password hashing library/logic",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "bcrypt|argon2|scrypt|pbkdf2|hash"
+            ]
+          },
+          {
+            "id": "token",
+            "description": "JWT or session middleware",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "jwt|jsonwebtoken|session|bearer|middleware|authenticate"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Auth REST API endpoints (register, login, logout).",
+      "rule": {
+        "minMatches": 2,
+        "checks": [
+          {
+            "id": "reg",
+            "description": "Register endpoint",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "register|signup"
+            ]
+          },
+          {
+            "id": "login",
+            "description": "Login endpoint",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "login|signin"
+            ]
+          },
+          {
+            "id": "logout",
+            "description": "Logout endpoint",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py"
+            ],
+            "patterns": [
+              "logout|signout"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Authenticated UI for managing invoices and expenses.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "inv-exp-ui",
+            "description": "Invoice/expense UI components",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "frontend/"
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "invoice",
+              "expense"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Database stores Users, Invoices, and Expenses with user ownership.",
+      "rule": {
+        "minMatches": 2,
+        "checks": [
+          {
+            "id": "users-tbl",
+            "description": "Users table/model",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py",
+              ".sql"
+            ],
+            "patterns": [
+              "users?"
+            ]
+          },
+          {
+            "id": "inv-tbl",
+            "description": "Invoices table/model with user_id",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py",
+              ".sql"
+            ],
+            "patterns": [
+              "invoices?"
+            ]
+          },
+          {
+            "id": "exp-tbl",
+            "description": "Expenses table/model with user_id",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "backend/"
+            ],
+            "extensions": [
+              ".js",
+              ".ts",
+              ".py",
+              ".sql"
+            ],
+            "patterns": [
+              "expenses?"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

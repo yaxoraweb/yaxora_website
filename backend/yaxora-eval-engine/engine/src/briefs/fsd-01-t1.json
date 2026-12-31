@@ -1,0 +1,140 @@
+{
+  "project_id": "FSD-01-T1",
+  "brief_version": "2.2",
+  "domain": "Full Stack Development",
+  "tier": "Beginner",
+  "title": "Inventory Management System",
+  "deliverables": {
+    "requiredFiles": ["README.md", "SUBMISSION.md", ".env.example"],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "react", "vue", "angular", "express", "fastapi", "django",
+      "sqlite", "postgres", "mysql", "api", "product", "validation"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Product management UI to add, view, edit, and delete products.",
+      "rule": {
+        "minMatches": 2,
+        "checks": [
+          {
+            "id": "ui-files",
+            "description": "Frontend source files exist",
+            "type": "dir_non_empty",
+            "paths": ["frontend/src", "frontend"]
+          },
+          {
+            "id": "ui-list-or-render",
+            "description": "Frontend renders product list or table",
+            "type": "pattern_any",
+            "pathPrefixes": ["frontend/"],
+            "extensions": [".js", ".jsx", ".ts", ".tsx", ".vue", ".html"],
+            "patterns": ["products?\\.map", "v-for", "\\*ngFor", "<table", "ProductTable"]
+          },
+          {
+            "id": "ui-crud-actions",
+            "description": "Frontend includes add/edit/delete handlers or form",
+            "type": "pattern_any",
+            "pathPrefixes": ["frontend/"],
+            "extensions": [".js", ".jsx", ".ts", ".tsx", ".vue", ".html"],
+            "patterns": ["<form", "onSubmit", "handleDelete|deleteProduct|onDelete", "fetch\\(|axios\\."]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Database stores Product entity with id, name, sku, category, quantity, unit_price, created_at.",
+      "rule": {
+        "minMatches": 2,
+        "checks": [
+          {
+            "id": "product-entity",
+            "description": "Product table, model, or schema definition exists",
+            "type": "pattern_any",
+            "pathPrefixes": ["backend/"],
+            "extensions": [".js", ".ts", ".py", ".sql"],
+            "patterns": ["CREATE TABLE.*products?", "class Product", "products?\\s*\\("]
+          },
+          {
+            "id": "product-core-fields",
+            "description": "Product fields (name, sku, category, quantity, unit_price) appear in backend",
+            "type": "pattern_all",
+            "pathPrefixes": ["backend/"],
+            "extensions": [".js", ".ts", ".py", ".sql"],
+            "patterns": ["\\bname\\b", "\\bsku\\b", "\\bcategory\\b", "\\bquantity\\b", "unit_price|price"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "REST API implements GET, POST, PUT, and DELETE endpoints for products.",
+      "rule": {
+        "minMatches": 3,
+        "checks": [
+          {
+            "id": "route-get",
+            "description": "GET products endpoint",
+            "type": "pattern_any",
+            "pathPrefixes": ["backend/"],
+            "extensions": [".js", ".ts", ".py"],
+            "patterns": ["\\.get\\(", "@app\\.get", "@router\\.get", "GET"]
+          },
+          {
+            "id": "route-post",
+            "description": "POST products endpoint",
+            "type": "pattern_any",
+            "pathPrefixes": ["backend/"],
+            "extensions": [".js", ".ts", ".py"],
+            "patterns": ["\\.post\\(", "@app\\.post", "@router\\.post", "POST"]
+          },
+          {
+            "id": "route-put-patch",
+            "description": "PUT/PATCH product update endpoint",
+            "type": "pattern_any",
+            "pathPrefixes": ["backend/"],
+            "extensions": [".js", ".ts", ".py"],
+            "patterns": ["\\.put\\(|\\.patch\\(", "@app\\.put|@router\\.put", "PUT"]
+          },
+          {
+            "id": "route-delete",
+            "description": "DELETE product endpoint",
+            "type": "pattern_any",
+            "pathPrefixes": ["backend/"],
+            "extensions": [".js", ".ts", ".py"],
+            "patterns": ["\\.delete\\(", "@app\\.delete|@router\\.delete", "DELETE"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "API validates product input and returns 400 on invalid fields.",
+      "rule": {
+        "minMatches": 2,
+        "checks": [
+          {
+            "id": "validation-logic",
+            "description": "Input validation checks for required strings or numeric bounds",
+            "type": "pattern_any",
+            "pathPrefixes": ["backend/"],
+            "extensions": [".js", ".ts", ".py"],
+            "patterns": ["validate", "isInteger|Number\\.isInteger", "<\\s*0", "trim\\(\\)"]
+          },
+          {
+            "id": "status-400",
+            "description": "Returns HTTP 400 status on invalid input",
+            "type": "pattern_any",
+            "pathPrefixes": ["backend/"],
+            "extensions": [".js", ".ts", ".py"],
+            "patterns": ["status\\(\\s*400\\s*\\)", "status_code\\s*=\\s*400", "400"]
+          }
+        ]
+      }
+    }
+  ]
+}

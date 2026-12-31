@@ -1,0 +1,136 @@
+{
+  "project_id": "AML-02-T4",
+  "brief_version": "2.2",
+  "domain": "AI & ML",
+  "tier": "Intermediate",
+  "title": "Purchase Conversion Prediction Model",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      "DATA.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "scikit-learn",
+      "sklearn",
+      "jupyter",
+      "model",
+      "train",
+      "test",
+      "accuracy",
+      "precision",
+      "recall",
+      "f1"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Tabular dataset present (>=2000 rows, 8 features).",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data-dir",
+            "description": "Dataset in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "DATA.md lists dataset metadata.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data-md",
+            "description": "DATA.md exists",
+            "type": "file_exists",
+            "paths": [
+              "DATA.md"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Feature engineering creates derived/transformed features.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "fe",
+            "description": "Feature engineering",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r"
+            ],
+            "patterns": [
+              "OneHotEncoder|StandardScaler|PolynomialFeatures|get_dummies|Pipeline"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Compares at least three classification models on same split.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "models",
+            "description": "Multiple models",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r"
+            ],
+            "patterns": [
+              "LogisticRegression|RandomForest|GradientBoosting|DecisionTree|XGB"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Committed comparison report with selected model identified.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "reports-dir",
+            "description": "Report in reports/",
+            "type": "dir_non_empty",
+            "paths": [
+              "reports/"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

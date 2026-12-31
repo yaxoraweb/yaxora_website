@@ -1,0 +1,14 @@
+alter table public.profiles
+  add column if not exists github_profile_url text,
+  add column if not exists linkedin_url text,
+  add column if not exists gender text,
+  add column if not exists state text;
+
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'profiles_gender_check') then
+    alter table public.profiles
+      add constraint profiles_gender_check
+      check (gender is null or gender in ('male', 'female', 'prefer_not_to_say'));
+  end if;
+end $$;

@@ -1,0 +1,144 @@
+{
+  "project_id": "DSC-01-T1",
+  "brief_version": "2.2",
+  "domain": "Data Science & Analytics",
+  "tier": "Beginner",
+  "title": "Banking Loan Portfolio Data Analysis",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      "DATA.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "pandas",
+      "polars",
+      "jupyter",
+      "matplotlib",
+      "plotly",
+      "dataset",
+      "missing",
+      "chart",
+      "r"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "DATA.md and dataset present meeting tier spec.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data-md",
+            "description": "DATA.md exists",
+            "type": "file_exists",
+            "paths": [
+              "DATA.md"
+            ]
+          },
+          {
+            "id": "data-dir",
+            "description": "Dataset file in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Notebook/script loads dataset and identifies missing/duplicate rows.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "inspect",
+            "description": "Data loading and missing/duplicate check",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "read_csv|read_excel|isna|isnull|duplicated"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Data preparation handles missing values and duplicates with summary.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "clean",
+            "description": "Cleaning logic",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              "reports/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "dropna|fillna|drop_duplicates|na\\.omit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Descriptive statistics report (mean, median, std, min, max, counts).",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "stats",
+            "description": "Descriptive statistics",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "src/",
+              "reports/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "describe\\(|mean\\(|median\\(|value_counts|summary\\("
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

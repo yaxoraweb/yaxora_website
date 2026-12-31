@@ -1,0 +1,125 @@
+{
+  "project_id": "AGT-01-T3",
+  "brief_version": "2.2",
+  "domain": "AI Agents",
+  "tier": "Beginner",
+  "title": "HR Policy Assistant",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "ollama",
+      "pydantic",
+      "zod",
+      "json",
+      "schema",
+      "llm",
+      "prompt",
+      "tool",
+      "agent"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Synthetic HR policy content covering leave, attendance, conduct, benefits.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "policy-data",
+            "description": "HR policy files in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/",
+              "src/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Assistant accepts question and uses HR policy content as context.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "context",
+            "description": "Prompt construction with policy context",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "ollama|prompt|context|policy"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Structured response contains answer, policy_topic, source_reference.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "fields",
+            "description": "Response schema fields",
+            "type": "pattern_all",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "answer",
+              "policy_topic",
+              "source_reference"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Response validation checks fields/types and handles invalid output.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "validate",
+            "description": "Schema validation",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "BaseModel|model_validate|ValidationError|zod|safeParse"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

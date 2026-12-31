@@ -1,0 +1,140 @@
+{
+  "project_id": "AGT-02-T2",
+  "brief_version": "2.2",
+  "domain": "AI Agents",
+  "tier": "Intermediate",
+  "title": "Finance Operations Assistant Agent",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      ".env.example"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "ollama",
+      "pydantic",
+      "zod",
+      "json",
+      "schema",
+      "llm",
+      "prompt",
+      "tool",
+      "agent"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Defines calculate_invoice_total and lookup_expense_policy tool specs.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "tools-def",
+            "description": "Tool definitions",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "calculate_invoice_total|lookup_expense_policy|tools"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Invoice calculation function computes subtotal, tax, grand total.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "calc",
+            "description": "Invoice calculation logic",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "subtotal|tax|total|invoice"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Expense policy lookup function uses synthetic policy data.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data",
+            "description": "Synthetic policy data in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/",
+              "src/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Agent tool-routing logic selects and invokes matching tool.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "routing",
+            "description": "Tool calling / routing",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/"
+            ],
+            "extensions": [
+              ".py",
+              ".js",
+              ".ts"
+            ],
+            "patterns": [
+              "tool_calls|function|ollama|tools="
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "At least four committed example interactions.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "examples",
+            "description": "Example interactions in examples/",
+            "type": "dir_non_empty",
+            "paths": [
+              "examples/"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

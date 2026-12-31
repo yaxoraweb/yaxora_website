@@ -1,0 +1,186 @@
+{
+  "project_id": "WEB-02-T4",
+  "brief_version": "2.2",
+  "domain": "Web Development",
+  "tier": "Intermediate",
+  "title": "Travel Guide Explorer Website",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "html",
+      "css",
+      "javascript",
+      "typescript",
+      "responsive",
+      "api",
+      "layout",
+      "flex",
+      "grid"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Displays header, intro, search, destination listing, and details.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "sections",
+            "description": "HTML sections",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".html",
+              ".jsx",
+              ".tsx"
+            ],
+            "patterns": [
+              "<header|search|destination|detail"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Retrieves destination data from a free public API.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "api",
+            "description": "Public API fetch",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "fetch\\(|axios"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Search interface filters destinations by name or country.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "search",
+            "description": "Search filter logic",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "filter\\(|search|country|toLowerCase"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Destination details view displays attraction information.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "details",
+            "description": "Destination detail rendering",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "detail|attraction|description"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Visible loading, empty-result, and API-error states.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "states",
+            "description": "UI states",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".py",
+              ".vue",
+              ".html",
+              ".dart",
+              ".sh",
+              ".ps1"
+            ],
+            "patterns": [
+              "loading|error|empty|catch\\s*\\("
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -8,16 +8,23 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   AlertCircle,
   ArrowRight,
+  Calendar,
   CheckCircle2,
   Loader2,
-  Shield,
+  LogOut,
+  ShieldAlert,
 } from "lucide-react";
 import { YaxoraLogo } from "@/components/yaxora-logo";
+import { isUnder18Ist } from "@/lib/auth/age";
+import { applySelectionToTarget } from "@/lib/auth/redirect";
+import { getTodayIst } from "@/lib/dates";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import {
   STUDENT_CATEGORIES,
-  studentProfileSchema,
-  type StudentProfileInput,
+  adultOnboardingSchema,
+  dobSchema,
+  type AdultOnboardingInput,
+  type DobInput,
 } from "@/lib/validations/auth";
 import { cn } from "@/lib/utils";
 
@@ -50,60 +57,88 @@ const COUNTRIES = [
   "Other",
 ];
 
+type OnboardingStep = "dob" | "under_18" | "adult_profile";
+
 interface ProfileSetupFormProps {
   userEmail?: string;
   userName?: string;
   nextPath?: string;
+  domain?: string | null;
+  plan?: string | null;
+  initialStep?: OnboardingStep;
+  initialDob?: string | null;
 }
 
 export function ProfileSetupForm({
   userEmail,
   userName,
-  nextPath = "/",
+  nextPath = "/dashboard",
+  domain = null,
+  plan = null,
+  initialStep = "dob",
+  initialDob = null,
 }: ProfileSetupFormProps) {
   const router = useRouter();
+  const [step, setStep] = useState<OnboardingStep>(initialStep);
+  const [savedDob, setSavedDob] = useState<string | null>(initialDob);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [savedCode, setSavedCode] = useState<string | null>(null);
   const supabaseReady = isSupabaseConfigured();
+  const maxDob = getTodayIst();
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    control,
-    formState: { errors, isSubmitting },
-  } = useForm<StudentProfileInput>({
-    resolver: zodResolver(studentProfileSchema),
+  const dobForm = useForm<DobInput>({
+    resolver: zodResolver(dobSchema),
     defaultValues: {
+      dateOfBirth: initialDob ?? "",
+      confirmDob: false,
+    },
+  });
+
+  const adultForm = useForm<AdultOnboardingInput>({
+    resolver: zodResolver(adultOnboardingSchema),
+    defaultValues: {
+      certificateName: userName ?? "",
       country: "India",
       studentCategory: "College Student",
       educationLevel: "",
       fieldOfStudy: "",
       institutionName: "",
       phoneNumber: "",
-      isUnder18: false,
-      parentalConsent: false,
+      githubUsername: "",
+      acceptTerms: false,
+      acceptPrivacy: false,
     },
   });
 
-  const studentCategory = useWatch({ control, name: "studentCategory" });
-  const isUnder18 = useWatch({ control, name: "isUnder18" });
+  const studentCategory = useWatch({
+    control: adultForm.control,
+    name: "studentCategory",
+  });
   const educationOptions = EDUCATION_LEVELS[studentCategory] ?? [];
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    } finally {
+      router.push("/login");
+      router.refresh();
+    }
+  };
 
   const handleCategoryChange = (
     category: (typeof STUDENT_CATEGORIES)[number]
   ) => {
-    setValue("studentCategory", category, { shouldValidate: true });
-    setValue("educationLevel", "", { shouldValidate: false });
+    adultForm.setValue("studentCategory", category, { shouldValidate: true });
+    adultForm.setValue("educationLevel", "", { shouldValidate: false });
     if (category !== "College Student") {
-      setValue("fieldOfStudy", "", { shouldValidate: false });
-    }
-    if (category === "School Student") {
-      setValue("isUnder18", true);
+      adultForm.setValue("fieldOfStudy", "", { shouldValidate: false });
     }
   };
 
-  const onSubmit = async (values: StudentProfileInput) => {
+  const onDobSubmit = async (values: DobInput) => {
     setServerError(null);
     if (!supabaseReady) {
       setServerError(
@@ -124,68 +159,262 @@ export function ProfileSetupForm({
         return;
       }
 
-      const { error } = await supabase
-        .from("profiles")
-        .upsert(
-          {
-            id: user.id,
-            full_name:
-              userName ||
-              (user.user_metadata?.full_name as string | undefined) ||
-              "",
-            email: user.email ?? userEmail ?? "",
-            country: values.country,
-            student_category: values.studentCategory,
-            education_level: values.educationLevel,
-            field_of_study:
-              values.studentCategory === "College Student"
-                ? values.fieldOfStudy || null
-                : null,
-            institution_name: values.institutionName || null,
-            phone_number: values.phoneNumber || null,
-            is_under_18: values.isUnder18,
-            parental_consent_confirmed: values.isUnder18
-              ? values.parentalConsent
-              : false,
-            profile_completed: true,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: "id" }
-        );
+      // Save date_of_birth & verify age on the server (deletes account + signs out if under 18)
+      const response = await fetch("/api/onboarding/save-dob", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
 
-      if (error) {
-        setServerError(error.message);
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; underage?: boolean; dateOfBirth?: string; error?: string }
+        | null;
+
+      if (data?.underage) {
+        await supabase.auth.signOut().catch(() => {});
+        setSavedDob(values.dateOfBirth);
+        setStep("under_18");
+        router.refresh();
         return;
       }
 
-      setSaved(true);
-      router.push(nextPath.startsWith("/") ? nextPath : "/");
+      if (!response.ok || !data?.ok) {
+        setServerError(
+          data?.error || "Unable to save your date of birth right now."
+        );
+        return;
+      }
+
+      setSavedDob(data.dateOfBirth ?? values.dateOfBirth);
+      setStep("adult_profile");
       router.refresh();
     } catch (err) {
       setServerError(
         err instanceof Error
           ? err.message
-          : "Unable to save your profile right now."
+          : "Unable to save your date of birth right now."
       );
     }
   };
 
-  if (saved) {
+  const onAdultSubmit = async (values: AdultOnboardingInput) => {
+    setServerError(null);
+    try {
+      const response = await fetch("/api/onboarding/complete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; studentCode?: string; error?: string }
+        | null;
+
+      if (!response.ok || !data?.ok) {
+        setServerError(
+          data?.error || "Unable to complete your profile right now."
+        );
+        return;
+      }
+
+      setSavedCode(data.studentCode ?? "");
+      const dest = applySelectionToTarget(nextPath, { domain, plan });
+      window.setTimeout(() => {
+        router.push(dest);
+        router.refresh();
+      }, 900);
+    } catch (err) {
+      setServerError(
+        err instanceof Error
+          ? err.message
+          : "Unable to complete your profile right now."
+      );
+    }
+  };
+
+  if (savedCode !== null) {
     return (
       <div className="w-full max-w-[480px] rounded-3xl border border-[#E4DED7] bg-white p-8 text-center shadow-[0_24px_60px_-16px_rgba(34,34,34,0.10)]">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#5A8A6B]/15 text-[#5A8A6B]">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h1 className="mt-4 font-display text-[clamp(1.875rem,1.35rem+2.2vw,2.25rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[#222222]">
-          Profile saved
+        <h1 className="mt-5 font-display text-2xl font-medium tracking-[-0.03em] text-[#222222]">
+          You&apos;re all set
         </h1>
-        <p className="mt-2 text-sm text-[#6B655F]">
-          Redirecting you to continue...
+        {savedCode && (
+          <p className="mt-3 inline-block rounded-full bg-[#E8EFFF] px-3.5 py-1 font-mono text-xs font-medium text-[#39428F]">
+            Student ID: {savedCode}
+          </p>
+        )}
+        <p className="mt-3 text-sm text-[#6B655F]">
+          Taking you to your next step...
         </p>
       </div>
     );
   }
 
+  // Under-18 gate: account deleted server-side & signed out (18+ only launch)
+  if (step === "under_18") {
+    return (
+      <div className="w-full max-w-[480px] rounded-3xl border border-[#E4DED7] bg-white p-7 shadow-[0_24px_60px_-16px_rgba(34,34,34,0.10)] sm:p-9">
+        <div className="mb-6 flex items-center justify-between">
+          <Link href="/" aria-label="YAXORA Home">
+            <YaxoraLogo className="h-5" />
+          </Link>
+        </div>
+
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFE4D8] text-[#E85C30]">
+          <ShieldAlert className="h-6 w-6" aria-hidden="true" />
+        </div>
+
+        <h1 className="mt-5 font-display text-[clamp(1.5rem,1.2rem+1.4vw,1.9rem)] font-medium leading-[1.15] tracking-[-0.03em] text-[#222222]">
+          YAXORA is currently available to users 18 and older
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-[#6B655F]">
+          You must be 18 or older to use YAXORA. We&apos;ve signed you out and
+          deleted this account and its data.
+        </p>
+
+        <div className="mt-5 rounded-2xl border border-[#E4DED7] bg-[#FFF9F6] p-4 text-xs leading-relaxed text-[#6B655F]">
+          Questions? Contact us at{" "}
+          <a
+            href="mailto:support@yaxora.in"
+            className="font-medium text-[#5468C4] hover:underline"
+          >
+            support@yaxora.in
+          </a>
+          .
+        </div>
+
+        <Link
+          href="/"
+          className="mt-6 flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#E4DED7] bg-white px-5 py-2.5 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F6F1EC]"
+        >
+          Back to Home
+        </Link>
+      </div>
+    );
+  }
+
+  // Step 1: Date of Birth ONLY (with explicit irreversibility confirmation)
+  if (step === "dob") {
+    return (
+      <div className="w-full max-w-[480px]">
+        <div className="mb-6 flex items-center justify-between">
+          <Link href="/" aria-label="YAXORA Home">
+            <YaxoraLogo className="h-5" />
+          </Link>
+          {userEmail && (
+            <span className="truncate text-xs text-[#6B655F]">{userEmail}</span>
+          )}
+        </div>
+
+        <div className="rounded-3xl border border-[#E4DED7] bg-white p-6 shadow-[0_24px_60px_-16px_rgba(34,34,34,0.10)] sm:p-8">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#E8EFFF] px-3 py-1">
+            <Calendar className="h-3.5 w-3.5 text-[#5468C4]" aria-hidden="true" />
+            <span className="text-xs font-medium text-[#39428F]">
+              Step 2 of 3 · Verify Your Age
+            </span>
+          </div>
+
+          <h1 className="mt-4 font-display text-[clamp(1.75rem,1.3rem+1.8vw,2.1rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#222222]">
+            What&apos;s your date of birth?
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#6B655F]">
+            You must be 18 or older to use YAXORA. We check your age before
+            collecting any other profile details.
+          </p>
+
+          {serverError && (
+            <div
+              role="alert"
+              className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#B23A2E]/25 bg-[#B23A2E]/8 px-3.5 py-3 text-xs leading-relaxed text-[#B23A2E]"
+            >
+              <AlertCircle
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{serverError}</span>
+            </div>
+          )}
+
+          <form
+            onSubmit={dobForm.handleSubmit(onDobSubmit)}
+            className="mt-5 space-y-4"
+            noValidate
+          >
+            <div>
+              <label
+                htmlFor="dob-input"
+                className="block text-xs font-medium text-[#222222]"
+              >
+                Date of Birth
+              </label>
+              <input
+                id="dob-input"
+                type="date"
+                min="1920-01-01"
+                max={maxDob}
+                {...dobForm.register("dateOfBirth")}
+                className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#FF7448] focus:bg-white focus:outline-none"
+              />
+              {dobForm.formState.errors.dateOfBirth && (
+                <p className="mt-1 text-xs text-[#B23A2E]">
+                  {dobForm.formState.errors.dateOfBirth.message}
+                </p>
+              )}
+            </div>
+
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-[#E4DED7] bg-[#FFF9F6] p-3.5 text-xs leading-relaxed text-[#6B655F]">
+              <input
+                type="checkbox"
+                {...dobForm.register("confirmDob")}
+                className="mt-0.5 h-4 w-4 rounded border-[#E4DED7] accent-[#FF7448]"
+              />
+              <span>
+                I confirm this date of birth is accurate. I understand it{" "}
+                <span className="font-medium text-[#222222]">
+                  cannot be changed later
+                </span>
+                .
+              </span>
+            </label>
+            {dobForm.formState.errors.confirmDob && (
+              <p className="text-xs text-[#B23A2E]">
+                {dobForm.formState.errors.confirmDob.message}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={dobForm.formState.isSubmitting}
+              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#FF7448] px-6 py-3 text-sm font-medium text-[#222222] shadow-[0_10px_24px_-8px_rgba(255,116,72,0.55)] transition-colors hover:bg-[#E85C30] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {dobForm.formState.isSubmitting ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <>
+                  <span>Confirm &amp; Continue</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </form>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={isLoggingOut}
+            className="mt-4 w-full text-center text-xs font-medium text-[#6B655F] hover:text-[#222222]"
+          >
+            Not your account? Log out
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Step 2 (18+): Full profile + GitHub username + Terms & Privacy acceptance
   return (
     <div className="w-full max-w-[540px]">
       <div className="mb-6 flex items-center justify-between">
@@ -193,249 +422,279 @@ export function ProfileSetupForm({
           <YaxoraLogo className="h-5" />
         </Link>
         {userEmail && (
-          <span className="truncate rounded-full border border-[#E4DED7] bg-white px-3 py-1 text-xs text-[#6B655F]">
-            {userEmail}
-          </span>
+          <span className="truncate text-xs text-[#6B655F]">{userEmail}</span>
         )}
       </div>
 
       <div className="rounded-3xl border border-[#E4DED7] bg-white p-6 shadow-[0_24px_60px_-16px_rgba(34,34,34,0.10)] sm:p-8">
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#D3E1FF] px-3 py-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#5468C4]" aria-hidden="true" />
-          <span className="text-xs font-medium text-[#39428F]">
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#FFE4D8] px-3 py-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#FF7448]" aria-hidden="true" />
+          <span className="text-xs font-medium text-[#E85C30]">
             Step 3 of 3 · Student Profile
           </span>
         </div>
 
-        <h1 className="mt-4 font-display text-[clamp(1.875rem,1.35rem+2.2vw,2.25rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[#222222]">
+        <h1 className="mt-4 font-display text-[clamp(1.75rem,1.3rem+1.8vw,2.1rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#222222]">
           Complete your profile
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[#6B655F]">
-          Tell us where you are in your learning journey. No resumes or ID cards
-          required.
+          Confirm your certificate name, education details, and GitHub username
+          to finish setting up your account.
         </p>
 
         {serverError && (
           <div
             role="alert"
-            className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#B23A2E]/25 bg-[#B23A2E]/8 px-3.5 py-3 text-xs leading-relaxed text-[#B23A2E]"
+            className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#B23A2E]/25 bg-[#B23A2E]/8 px-3.5 py-3 text-xs leading-relaxed text-[#B23A2E]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
             <span>{serverError}</span>
           </div>
         )}
 
         <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="mt-6 space-y-5"
+          onSubmit={adultForm.handleSubmit(onAdultSubmit)}
+          className="mt-5 space-y-4"
           noValidate
         >
-          {/* Student Category */}
           <div>
-            <label className="block text-xs font-medium text-[#222222]">
-              Student Category <span className="text-[#FF7448]">*</span>
+            <label
+              htmlFor="certificate-name"
+              className="block text-xs font-medium text-[#222222]"
+            >
+              Certificate Name{" "}
+              <span className="font-normal text-[#6B655F]">
+                (printed exactly as entered)
+              </span>
             </label>
-            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {STUDENT_CATEGORIES.map((category) => {
-                const active = studentCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => handleCategoryChange(category)}
-                    className={cn(
-                      "rounded-xl border px-3 py-2.5 text-xs font-medium transition-all",
-                      active
-                        ? "border-[#5468C4] bg-[#E8EFFF] text-[#39428F]"
-                        : "border-[#E4DED7] bg-[#FFF9F6] text-[#222222] hover:bg-[#F6F1EC]"
-                    )}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
-            {errors.studentCategory && (
+            <input
+              id="certificate-name"
+              type="text"
+              placeholder="Ananya Rao"
+              {...adultForm.register("certificateName")}
+              className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#FF7448] focus:bg-white focus:outline-none"
+            />
+            {adultForm.formState.errors.certificateName && (
               <p className="mt-1 text-xs text-[#B23A2E]">
-                {errors.studentCategory.message}
+                {adultForm.formState.errors.certificateName.message}
               </p>
             )}
           </div>
 
-          {/* Education Level + Country */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="educationLevel"
-                className="block text-xs font-medium text-[#222222]"
-              >
-                Current Education Level <span className="text-[#FF7448]">*</span>
-              </label>
-              <select
-                id="educationLevel"
-                {...register("educationLevel")}
-                className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#FF7448] focus:bg-white focus:outline-none"
-              >
-                <option value="">Select level</option>
-                {educationOptions.map((level) => (
-                  <option key={level} value={level}>
-                    {level}
-                  </option>
-                ))}
-              </select>
-              {errors.educationLevel && (
-                <p className="mt-1 text-xs text-[#B23A2E]">
-                  {errors.educationLevel.message}
-                </p>
-              )}
-            </div>
+          <div>
+            <label
+              htmlFor="github-username"
+              className="block text-xs font-medium text-[#222222]"
+            >
+              GitHub Username
+            </label>
+            <input
+              id="github-username"
+              type="text"
+              placeholder="ananyarao-dev"
+              {...adultForm.register("githubUsername")}
+              className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 font-mono text-sm text-[#222222] focus:border-[#FF7448] focus:bg-white focus:outline-none"
+            />
+            {adultForm.formState.errors.githubUsername && (
+              <p className="mt-1 text-xs text-[#B23A2E]">
+                {adultForm.formState.errors.githubUsername.message}
+              </p>
+            )}
+          </div>
 
+          <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="country"
                 className="block text-xs font-medium text-[#222222]"
               >
-                Country <span className="text-[#FF7448]">*</span>
+                Country
               </label>
               <select
                 id="country"
-                {...register("country")}
+                {...adultForm.register("country")}
                 className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#FF7448] focus:bg-white focus:outline-none"
               >
-                {COUNTRIES.map((country) => (
-                  <option key={country} value={country}>
-                    {country}
+                {COUNTRIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
                   </option>
                 ))}
               </select>
-              {errors.country && (
+            </div>
+            <div>
+              <label
+                htmlFor="phone"
+                className="block text-xs font-medium text-[#222222]"
+              >
+                Phone{" "}
+                <span className="font-normal text-[#6B655F]">(optional)</span>
+              </label>
+              <input
+                id="phone"
+                type="tel"
+                placeholder="+91 98765 43210"
+                {...adultForm.register("phoneNumber")}
+                className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#FF7448] focus:bg-white focus:outline-none"
+              />
+              {adultForm.formState.errors.phoneNumber && (
                 <p className="mt-1 text-xs text-[#B23A2E]">
-                  {errors.country.message}
+                  {adultForm.formState.errors.phoneNumber.message}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Conditional Field of Study (College Students only) */}
+          <div>
+            <span className="block text-xs font-medium text-[#222222]">
+              Student Category
+            </span>
+            <div className="mt-1.5 grid grid-cols-3 gap-2">
+              {STUDENT_CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => handleCategoryChange(category)}
+                  className={cn(
+                    "rounded-xl border px-3 py-2 text-xs font-medium transition-all",
+                    studentCategory === category
+                      ? "border-[#FF7448] bg-[#FFE4D8] text-[#222222]"
+                      : "border-[#E4DED7] bg-[#FFF9F6] text-[#6B655F] hover:text-[#222222]"
+                  )}
+                >
+                  {category.replace(" Student", "")}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="education-level"
+              className="block text-xs font-medium text-[#222222]"
+            >
+              Education Level
+            </label>
+            <select
+              id="education-level"
+              {...adultForm.register("educationLevel")}
+              className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#FF7448] focus:bg-white focus:outline-none"
+            >
+              <option value="">Select education level</option>
+              {educationOptions.map((lvl) => (
+                <option key={lvl} value={lvl}>
+                  {lvl}
+                </option>
+              ))}
+            </select>
+            {adultForm.formState.errors.educationLevel && (
+              <p className="mt-1 text-xs text-[#B23A2E]">
+                {adultForm.formState.errors.educationLevel.message}
+              </p>
+            )}
+          </div>
+
           {studentCategory === "College Student" && (
             <div>
               <label
-                htmlFor="fieldOfStudy"
+                htmlFor="field-of-study"
                 className="block text-xs font-medium text-[#222222]"
               >
-                Field of Study <span className="text-[#FF7448]">*</span>
+                Field of Study
               </label>
               <input
-                id="fieldOfStudy"
+                id="field-of-study"
                 type="text"
-                placeholder="e.g., Computer Science, Commerce, Electronics"
-                {...register("fieldOfStudy")}
-                className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] placeholder:text-[#6B655F]/60 focus:border-[#FF7448] focus:bg-white focus:outline-none"
+                placeholder="Computer Science, Data Science, etc."
+                {...adultForm.register("fieldOfStudy")}
+                className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#FF7448] focus:bg-white focus:outline-none"
               />
-              {errors.fieldOfStudy && (
+              {adultForm.formState.errors.fieldOfStudy && (
                 <p className="mt-1 text-xs text-[#B23A2E]">
-                  {errors.fieldOfStudy.message}
+                  {adultForm.formState.errors.fieldOfStudy.message}
                 </p>
               )}
             </div>
           )}
 
-          {/* Optional Institution + Optional Phone Number */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="institutionName"
-                className="block text-xs font-medium text-[#222222]"
-              >
-                Institution Name{" "}
-                <span className="font-normal text-[#6B655F]">(Optional)</span>
-              </label>
-              <input
-                id="institutionName"
-                type="text"
-                placeholder="School or college name"
-                {...register("institutionName")}
-                className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] placeholder:text-[#6B655F]/60 focus:border-[#FF7448] focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="phoneNumber"
-                className="block text-xs font-medium text-[#222222]"
-              >
-                Phone Number{" "}
-                <span className="font-normal text-[#6B655F]">(Optional)</span>
-              </label>
-              <input
-                id="phoneNumber"
-                type="tel"
-                autoComplete="tel"
-                placeholder="+91 98765 43210"
-                {...register("phoneNumber")}
-                className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] placeholder:text-[#6B655F]/60 focus:border-[#FF7448] focus:bg-white focus:outline-none"
-              />
-              {errors.phoneNumber && (
-                <p className="mt-1 text-xs text-[#B23A2E]">
-                  {errors.phoneNumber.message}
-                </p>
-              )}
-            </div>
+          <div>
+            <label
+              htmlFor="institution"
+              className="block text-xs font-medium text-[#222222]"
+            >
+              Institution Name{" "}
+              <span className="font-normal text-[#6B655F]">(optional)</span>
+            </label>
+            <input
+              id="institution"
+              type="text"
+              placeholder="College or school name"
+              {...adultForm.register("institutionName")}
+              className="mt-1.5 w-full rounded-xl border border-[#E4DED7] bg-[#FFF9F6] px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#FF7448] focus:bg-white focus:outline-none"
+            />
           </div>
 
-          {/* Under-18 Parental Consent */}
-          <div className="space-y-3 rounded-2xl border border-[#E4DED7] bg-[#FFF9F6] p-4">
-            <label className="flex cursor-pointer items-start gap-2.5 text-xs text-[#222222]">
+          <div className="space-y-2.5 rounded-2xl border border-[#E4DED7] bg-[#FFF9F6] p-4">
+            <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#6B655F]">
               <input
                 type="checkbox"
-                {...register("isUnder18")}
-                className="mt-0.5 h-4 w-4 rounded border-[#E4DED7] accent-[#5468C4]"
+                {...adultForm.register("acceptTerms")}
+                className="mt-0.5 h-4 w-4 rounded border-[#E4DED7] accent-[#FF7448]"
               />
-              <span>I am under 18 years of age</span>
+              <span>
+                I agree to the{" "}
+                <Link
+                  href="/terms"
+                  className="font-medium text-[#5468C4] hover:underline"
+                >
+                  Terms of Service
+                </Link>{" "}
+                (v2026-12-v1).
+              </span>
             </label>
-
-            {isUnder18 && (
-              <div className="border-t border-[#E4DED7] pt-3">
-                <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#222222]">
-                  <input
-                    type="checkbox"
-                    {...register("parentalConsent")}
-                    className="mt-0.5 h-4 w-4 rounded border-[#E4DED7] accent-[#5468C4]"
-                  />
-                  <span>
-                    I confirm that my parent or legal guardian has reviewed and
-                    consented to my participation on YAXORA.
-                  </span>
-                </label>
-                {errors.parentalConsent && (
-                  <p className="mt-1.5 text-xs text-[#B23A2E]">
-                    {errors.parentalConsent.message}
-                  </p>
-                )}
-              </div>
+            {adultForm.formState.errors.acceptTerms && (
+              <p className="text-xs text-[#B23A2E]">
+                {adultForm.formState.errors.acceptTerms.message}
+              </p>
             )}
-          </div>
 
-          {/* Data transparency notice */}
-          <div className="flex items-start gap-2.5 rounded-2xl bg-[#F6F1EC] px-3.5 py-3 text-[11px] leading-relaxed text-[#6B655F]">
-            <Shield className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5468C4]" aria-hidden="true" />
-            <span>
-              Your profile details are used only for account personalization,
-              certificate issuance, and essential program communication. Your
-              submitted GitHub projects remain your own work.
-            </span>
+            <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#6B655F]">
+              <input
+                type="checkbox"
+                {...adultForm.register("acceptPrivacy")}
+                className="mt-0.5 h-4 w-4 rounded border-[#E4DED7] accent-[#FF7448]"
+              />
+              <span>
+                I agree to the{" "}
+                <Link
+                  href="/privacy"
+                  className="font-medium text-[#5468C4] hover:underline"
+                >
+                  Privacy Policy
+                </Link>{" "}
+                (v2026-12-v1).
+              </span>
+            </label>
+            {adultForm.formState.errors.acceptPrivacy && (
+              <p className="text-xs text-[#B23A2E]">
+                {adultForm.formState.errors.acceptPrivacy.message}
+              </p>
+            )}
           </div>
 
           <button
             type="submit"
-            disabled={isSubmitting}
-            className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#FF7448] px-6 py-3 text-sm font-medium text-white shadow-[0_10px_24px_-8px_rgba(255,116,72,0.55)] transition-colors hover:bg-[#E85C30] disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={adultForm.formState.isSubmitting}
+            className="mt-2 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#FF7448] px-6 py-3 text-sm font-medium text-[#222222] shadow-[0_10px_24px_-8px_rgba(255,116,72,0.55)] transition-colors hover:bg-[#E85C30] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting ? (
+            {adultForm.formState.isSubmitting ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             ) : (
               <>
-                <span>Save & Continue</span>
+                <span>Complete Profile</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </>
             )}

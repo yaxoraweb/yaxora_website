@@ -1,0 +1,138 @@
+{
+  "project_id": "DSC-02-T4",
+  "brief_version": "2.2",
+  "domain": "Data Science & Analytics",
+  "tier": "Intermediate",
+  "title": "E-commerce Customer Behaviour Analysis",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md",
+      "DATA.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "python",
+      "pandas",
+      "polars",
+      "jupyter",
+      "matplotlib",
+      "plotly",
+      "dataset",
+      "missing",
+      "chart",
+      "r"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Public e-commerce dataset present.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data-dir",
+            "description": "Dataset in data/",
+            "type": "dir_non_empty",
+            "paths": [
+              "data/"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "DATA.md documents dataset metadata.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "data-md",
+            "description": "DATA.md exists",
+            "type": "file_exists",
+            "paths": [
+              "DATA.md"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Exploratory analysis with summary stats and missing-value counts.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "eda",
+            "description": "EDA notebook/script",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "describe\\(|value_counts|groupby|isnull|isna"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "At least three charts with titles and labelled axes.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "charts",
+            "description": "Visualization code",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "notebooks/",
+              "reports/",
+              ""
+            ],
+            "extensions": [
+              ".py",
+              ".ipynb",
+              ".r",
+              ".rmd",
+              ".md"
+            ],
+            "patterns": [
+              "matplotlib|seaborn|plotly|ggplot|plt\\."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Written insights report linking findings to statistics/charts.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "reports-dir",
+            "description": "Report in reports/",
+            "type": "dir_non_empty",
+            "paths": [
+              "reports/"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

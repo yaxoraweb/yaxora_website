@@ -1,0 +1,172 @@
+{
+  "project_id": "MOB-02-T4",
+  "brief_version": "2.2",
+  "domain": "Mobile App Development",
+  "tier": "Intermediate",
+  "title": "Team Messaging Application",
+  "deliverables": {
+    "requiredFiles": [
+      "README.md",
+      "SUBMISSION.md"
+    ],
+    "reflectionFile": "SUBMISSION.md",
+    "minReflectionWords": 50,
+    "stackKeywords": [
+      "react native",
+      "expo",
+      "flutter",
+      "dart",
+      "state",
+      "screen",
+      "navigation",
+      "api"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Separate conversation-list and detail screens with navigation.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "nav",
+            "description": "Navigation setup",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "navigate|Navigator|Stack"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-02",
+      "text": "Conversation list shows title, participant, latest message.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "list",
+            "description": "Conversation list",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "conversation|participant|message"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-03",
+      "text": "Detail screen displays messages with sender and timestamp.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "detail",
+            "description": "Message detail view",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "sender|timestamp|message"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-04",
+      "text": "Retrieves data from a free public API.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "api",
+            "description": "API request logic",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "fetch\\(|axios|http\\.get"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "REQ-05",
+      "text": "Visible loading, empty, and error states.",
+      "rule": {
+        "minMatches": 1,
+        "checks": [
+          {
+            "id": "states",
+            "description": "Loading/error/empty states",
+            "type": "pattern_any",
+            "pathPrefixes": [
+              "app/",
+              "src/",
+              ""
+            ],
+            "extensions": [
+              ".js",
+              ".jsx",
+              ".ts",
+              ".tsx",
+              ".dart"
+            ],
+            "patterns": [
+              "loading|error|empty|ActivityIndicator"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
