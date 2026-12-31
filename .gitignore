@@ -31,3 +31,21 @@ yarn-error.log*
 
 # typescript
 next-env.d.ts
+
+# local-only reference docs, samples, archives & unused assets
+/files.zip
+/yaxora-eval-engine.zip
+/sample-certificate.png
+/sample-offer-letter.png
+/sample-website-certificate.png
+/Internship_Project/
+/Project Details/
+/Reference images/
+/YAXORA LOGO/
+/Brand Identity .md
+/Home Page content.md
+/Tech Stack Report.md
+/.agents/
+/public/images/id-headshot-male.png
+/public/images/id-headshot-male-v2.png
+/public/images/id-headshot-female.png
