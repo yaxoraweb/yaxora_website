@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms & Conditions | YAXORA</title>
+  <meta name="description" content="Terms & Conditions for YAXORA virtual internship platform operated by Zinlu." />
+  <style>
+    :root {
+      --bg: #FFF9F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F6F1EC;
+      --border: #E4DED7;
+      --ink: #222222;
+      --muted: #6B655F;
+      --orange: #FF7448;
+      --orange-dark: #E85C30;
+      --orange-soft: #FFE4D8;
+      --blue: #5468C4;
+      --blue-soft: #EEF2FF;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand img { display: block; height: 24px; width: auto; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .back-btn:hover { background: var(--surface-soft); text-decoration: none; }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    .doc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .nav-pill {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover { color: var(--ink); background: var(--surface-soft); text-decoration: none; }
+    .nav-pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 40px;
+      box-shadow: 0 20px 50px -24px rgba(34, 34, 34, 0.10);
+    }
+    @media (max-width: 640px) {
+      .card { padding: 24px 20px; border-radius: 18px; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      margin: 30px 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: #3A3531; font-size: 15px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; color: #3A3531; font-size: 15px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .callout {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+    .callout-blue {
+      background: var(--blue-soft);
+      border: 1px solid #D3E1FF;
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+    .info-box p { margin-bottom: 6px; }
+    .info-box p:last-child { margin-bottom: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 14px;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .print-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--surface-soft); color: var(--ink); }
+    @media print {
+      .topbar, .doc-nav, .print-btn { display: none !important; }
+      body { background: #FFFFFF; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .wrap { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="YAXORA Home">
+        <img src="/logo/yaxora-email-logo.png" alt="YAXORA" />
+      </a>
+      <div class="actions">
+        <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        <a href="/" class="back-btn">&larr; Back to YAXORA</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="doc-nav" aria-label="Legal documents">
+      <a href="/terms" class="nav-pill active">Terms & Conditions</a>
+      <a href="/privacy" class="nav-pill">Privacy Policy</a>
+      <a href="/refund-policy" class="nav-pill">Refund & Cancellation</a>
+      <a href="/grievance" class="nav-pill">Contact & Grievance</a>
+      <a href="/digital-delivery" class="nav-pill">Digital Delivery</a>
+    </nav>
+
+    <article class="card">
+      <span class="badge">YAXORA Legal Policy</span>
+      <h1>Terms & Conditions</h1>
+      <p class="meta"><strong>Effective &amp; Last Updated:</strong> 1 January 2027 &nbsp;&middot;&nbsp; <strong>Policy Version:</strong> 2027-01-v1 &nbsp;&middot;&nbsp; <strong>Operator:</strong> Zinlu (Sole Proprietorship, Proprietor: Aswajith R)</p>
+      
+<p>Welcome to <strong>YAXORA</strong> (<a href="https://www.yaxora.in">https://www.yaxora.in</a>). These Terms &amp; Conditions govern your access to and use of the YAXORA website, virtual internship platform, project evaluation services, and certificate verification services.</p>
+<p>By creating an account, accessing our platform, or enrolling in a programme, you agree to these Terms &amp; Conditions. During onboarding, acceptance is recorded via an unticked checkbox along with the acceptance timestamp and policy version.</p>
+
+<h2>1. About YAXORA</h2>
+<p>YAXORA is a <strong>virtual internship platform</strong> operated by <strong>Zinlu</strong>, a Sole Proprietorship owned by Aswajith R and registered as an MSME business in India.</p>
+
+<div class="info-box">
+  <p><strong>Legal Operator:</strong> Zinlu (Sole Proprietorship, MSME-registered business)</p>
+  <p><strong>Proprietor:</strong> Aswajith R</p>
+  <p><strong>Registered Address:</strong> Saravanampatti, Coimbatore, Tamil Nadu 641035, India</p>
+  <p><strong>Support &amp; Grievance Email:</strong> <a href="mailto:support@yaxora.in">support@yaxora.in</a></p>
+  <p><strong>Contact Phone:</strong> <a href="tel:+918438630519">+91 8438630519</a></p>
+  <p><strong>Website:</strong> <a href="https://www.yaxora.in">https://www.yaxora.in</a></p>
+</div>
+
+
+<h2>2. Eligibility and Age Requirement (18+ Only)</h2>
+<div class="callout">
+  <strong>Launch Age Restriction:</strong> YAXORA is currently available <strong>only to individuals aged 18 years or older</strong>.
+</div>
+<ul>
+  <li>You must be at least 18 years old (calculated from your date of birth in IST) to complete onboarding or enrol in any programme.</li>
+  <li>If an account is found to belong to an individual under 18, YAXORA will delete the account and associated personal data in accordance with our <a href="/privacy">Privacy Policy</a>.</li>
+  <li>You must provide accurate, truthful information and must not impersonate another person or create accounts using false identities.</li>
+</ul>
+
+<h2>3. Account Registration &amp; Security</h2>
+<p>To access YAXORA services, you must register using email/password or Google Sign-In and provide accurate profile information (including your name, email address, date of birth, education details, and GitHub profile URL).</p>
+<ul>
+  <li>You are responsible for keeping your login credentials secure and reporting suspected unauthorised access to <a href="mailto:support@yaxora.in">support@yaxora.in</a>.</li>
+  <li>YAXORA is not responsible for losses resulting from sharing your account credentials or failing to secure your device or account.</li>
+</ul>
+
+<h2>4. Virtual Internship Programmes &amp; Pricing</h2>
+<p>YAXORA offers project-based virtual internship programmes with the following durations and fees:</p>
+<table>
+  <thead><tr><th>Duration</th><th>Programme Fee (INR)</th></tr></thead>
+  <tbody>
+    <tr><td>15 Days</td><td>&#8377;199</td></tr>
+    <tr><td>30 Days</td><td>&#8377;399</td></tr>
+    <tr><td>45 Days</td><td>&#8377;599</td></tr>
+    <tr><td>60 Days</td><td>&#8377;799</td></tr>
+    <tr><td>90 Days</td><td>&#8377;1,199</td></tr>
+    <tr><td>180 Days</td><td>&#8377;1,999</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><strong>No upfront payment:</strong> Students can enrol and work on assigned projects without paying upfront.</li>
+  <li>The applicable programme fee becomes payable <strong>only after all required projects have passed evaluation</strong>.</li>
+  <li>The price displayed at enrolment is the final applicable programme fee. If YAXORA offers any promotional discount in the future, the prior price (lowest price offered during the preceding 30 days) will be displayed in compliance with applicable Indian e-commerce rules.</li>
+</ul>
+
+<h2>5. Project Submissions, Licence &amp; Evaluation</h2>
+<ul>
+  <li><strong>Submit your own work; AI tools are allowed:</strong> You may use AI tools while building your projects, but submitting copied work, plagiarised repositories, or another person&#39;s work as your own is prohibited.</li>
+  <li>You must submit a publicly accessible GitHub repository URL where required, meeting all mandatory requirements in the project brief.</li>
+  <li><strong>Limited licence for student code:</strong> You retain full ownership of your original code and projects. By submitting a repository URL, you grant YAXORA a limited, non-exclusive, royalty-free licence to access, copy, store, and analyse your submitted repository contents (including through automated tools and AI-assisted evaluation providers) solely to evaluate your submission, verify originality, and generate evaluation reports.</li>
+  <li><strong>AI evaluation disclaimer:</strong> Automated and AI-assisted evaluations can occasionally make mistakes or flag edge cases. Pass/fail results and required fixes are provided free of charge, and students are entitled to <strong>one re-review request within 7 days</strong> of an evaluation result, which is handled by a <strong>human reviewer</strong>.</li>
+  <li>A detailed evaluation report is unlocked after successful payment.</li>
+</ul>
+
+<h2>6. Submission Deadlines &amp; Grace Period</h2>
+<ul>
+  <li>Students are expected to complete and submit all required projects within the selected internship duration.</li>
+  <li>A <strong>3-day grace period</strong> applies after the scheduled internship end date.</li>
+  <li><strong>On-time submissions count even if evaluated later</strong> (for example, if evaluation completes after the deadline or grace period).</li>
+  <li>If required projects are not submitted within the applicable period (including grace period), <strong>the internship closes; you may enrol again</strong> in a new programme to continue.</li>
+</ul>
+
+<h2>7. Payments</h2>
+<p>Payments are collected only after all required projects have passed evaluation, processed via authorised third-party payment gateways (such as Cashfree or Razorpay). YAXORA does not store card numbers, UPI PINs, or banking passwords.</p>
+
+<h2>8. Refunds &amp; Cancellations</h2>
+<p>Refunds are governed by our <a href="/refund-policy">Refund &amp; Cancellation Policy</a>. Eligible situations include duplicate payments, debited-but-failed transactions, undelivered paid evaluation reports, failure to issue an eligible certificate, or a certificate revoked due to YAXORA&#39;s mistake. Approved refunds are processed within <strong>7&ndash;14 business days</strong>.</p>
+
+<h2>9. Certificates &amp; Release Date</h2>
+<div class="callout-blue">
+  <strong>Certificate Release Date:</strong> Certificates are issued and released <strong>only on or after the internship end date</strong>, once (a) all required projects have passed evaluation, and (b) the applicable programme payment is confirmed. Paying early does not release the certificate before the scheduled internship end date.
+</div>
+<p>Certificates confirm completion of the applicable YAXORA virtual internship programme. YAXORA reserves the right to revoke a certificate for copied/plagiarised submissions, false identity/impersonation, reversed/chargeback payments, or certificates issued in error. Before revocation (except where immediate fraud prevention is required), YAXORA will notify the student and allow <strong>7 days to respond</strong>.</p>
+
+<h2>10. Not Employment, No Stipend &amp; No Placement Guarantee</h2>
+<p>Participation in a YAXORA virtual internship programme is strictly an educational, project-based virtual learning experience. <strong>It is not employment, does not create an employer-employee relationship, and carries no stipend, salary, or wages.</strong> YAXORA does not guarantee jobs, interviews, placements, third-party internships, academic credits, or government accreditation.</p>
+
+<h2>11. Intellectual Property (YAXORA Content)</h2>
+<p>YAXORA retains ownership of all project briefs, requirements, evaluation rubrics, website design, logos, software, and platform content. You may not copy, resell, redistribute, or commercially republish YAXORA-owned materials without written permission.</p>
+
+<h2>12. Limitation of Liability</h2>
+<p>To the maximum extent permitted by applicable Indian law, YAXORA and its operator (Zinlu) shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of data, opportunity, or anticipated earnings arising from use of the platform. YAXORA&#39;s total aggregate liability for any claim relating to a programme shall not exceed the programme fee actually paid by you for that specific programme.</p>
+
+<h2>13. Platform Availability &amp; Account Suspension</h2>
+<p>We strive to keep the platform reliable, but uninterrupted access cannot be guaranteed due to maintenance, outages, or third-party disruptions. YAXORA may suspend or restrict accounts involved in fraud, plagiarism, impersonation, payment abuse, or violations of these Terms.</p>
+
+<h2>14. Privacy &amp; Changes to These Terms</h2>
+<p>Personal data is handled under our <a href="/privacy">Privacy Policy</a>. We may update these Terms when necessary by publishing the revised version here with an updated effective date and policy version.</p>
+
+<h2>15. Governing Law, Jurisdiction &amp; Grievances</h2>
+<p>These Terms are governed by the laws of India. Subject to applicable consumer protection law, the courts at <strong>Coimbatore, Tamil Nadu, India</strong> shall have exclusive jurisdiction over disputes arising from these Terms.</p>
+<p>For complaints or formal grievances (resolved within one month with a ticket number), please visit our <a href="/grievance">Contact &amp; Grievance Policy</a>.</p>
+
+    </article>
+
+    <footer class="footer">
+      <p>&copy; 2027 YAXORA &middot; Operated by Zinlu (Sole Proprietorship, MSME-registered, Proprietor: Aswajith R)</p>
+      <p>Saravanampatti, Coimbatore, Tamil Nadu 641035, India &middot; <a href="mailto:support@yaxora.in">support@yaxora.in</a> &middot; <a href="tel:+918438630519">+91 8438630519</a></p>
+    </footer>
+  </main>
+</body>
+</html>

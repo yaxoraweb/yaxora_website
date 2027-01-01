@@ -28,6 +28,8 @@ export const FOOTER_POLICY_LINKS: FooterLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Refund Policy", href: "/refund-policy" },
+  { label: "Contact & Grievance", href: "/grievance" },
+  { label: "Digital Delivery", href: "/digital-delivery" },
 ];
 
 // TODO: Replace placeholder Instagram URL and support email with official links when finalized.

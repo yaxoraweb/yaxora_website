@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | YAXORA</title>
+  <meta name="description" content="Privacy Policy explaining how YAXORA (Zinlu) collects, uses, retains, and protects personal data." />
+  <style>
+    :root {
+      --bg: #FFF9F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F6F1EC;
+      --border: #E4DED7;
+      --ink: #222222;
+      --muted: #6B655F;
+      --orange: #FF7448;
+      --orange-dark: #E85C30;
+      --orange-soft: #FFE4D8;
+      --blue: #5468C4;
+      --blue-soft: #EEF2FF;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand img { display: block; height: 24px; width: auto; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .back-btn:hover { background: var(--surface-soft); text-decoration: none; }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    .doc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .nav-pill {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover { color: var(--ink); background: var(--surface-soft); text-decoration: none; }
+    .nav-pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 40px;
+      box-shadow: 0 20px 50px -24px rgba(34, 34, 34, 0.10);
+    }
+    @media (max-width: 640px) {
+      .card { padding: 24px 20px; border-radius: 18px; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      margin: 30px 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: #3A3531; font-size: 15px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; color: #3A3531; font-size: 15px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .callout {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+    .callout-blue {
+      background: var(--blue-soft);
+      border: 1px solid #D3E1FF;
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+    .info-box p { margin-bottom: 6px; }
+    .info-box p:last-child { margin-bottom: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 14px;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .print-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--surface-soft); color: var(--ink); }
+    @media print {
+      .topbar, .doc-nav, .print-btn { display: none !important; }
+      body { background: #FFFFFF; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .wrap { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="YAXORA Home">
+        <img src="/logo/yaxora-email-logo.png" alt="YAXORA" />
+      </a>
+      <div class="actions">
+        <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        <a href="/" class="back-btn">&larr; Back to YAXORA</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="doc-nav" aria-label="Legal documents">
+      <a href="/terms" class="nav-pill">Terms & Conditions</a>
+      <a href="/privacy" class="nav-pill active">Privacy Policy</a>
+      <a href="/refund-policy" class="nav-pill">Refund & Cancellation</a>
+      <a href="/grievance" class="nav-pill">Contact & Grievance</a>
+      <a href="/digital-delivery" class="nav-pill">Digital Delivery</a>
+    </nav>
+
+    <article class="card">
+      <span class="badge">YAXORA Legal Policy</span>
+      <h1>Privacy Policy</h1>
+      <p class="meta"><strong>Effective &amp; Last Updated:</strong> 1 January 2027 &nbsp;&middot;&nbsp; <strong>Policy Version:</strong> 2027-01-v1 &nbsp;&middot;&nbsp; <strong>Operator:</strong> Zinlu (Sole Proprietorship, Proprietor: Aswajith R)</p>
+      
+<p>YAXORA is committed to protecting your personal data and handling it responsibly in accordance with applicable Indian law, including the Digital Personal Data Protection (DPDP) Act, 2023 and the DPDP Rules, 2025.</p>
+
+<h2>1. Data Fiduciary (Who We Are)</h2>
+<p>YAXORA is a virtual internship platform operated by <strong>Zinlu</strong> (Sole Proprietorship, Proprietor: Aswajith R, MSME-registered business).</p>
+
+<div class="info-box">
+  <p><strong>Legal Operator:</strong> Zinlu (Sole Proprietorship, MSME-registered business)</p>
+  <p><strong>Proprietor:</strong> Aswajith R</p>
+  <p><strong>Registered Address:</strong> Saravanampatti, Coimbatore, Tamil Nadu 641035, India</p>
+  <p><strong>Support &amp; Grievance Email:</strong> <a href="mailto:support@yaxora.in">support@yaxora.in</a></p>
+  <p><strong>Contact Phone:</strong> <a href="tel:+918438630519">+91 8438630519</a></p>
+  <p><strong>Website:</strong> <a href="https://www.yaxora.in">https://www.yaxora.in</a></p>
+</div>
+
+
+<h2>2. Eligibility (18+ Only at Launch)</h2>
+<p>YAXORA is currently available <strong>only to users aged 18 years and older</strong>. We do not knowingly admit or collect personal data from children under 18 at launch. If a user enters an under-18 date of birth during onboarding, the account and its associated data are deleted from our servers and the user is signed out. If you believe a minor has provided personal data to us, contact <a href="mailto:support@yaxora.in">support@yaxora.in</a> immediately for erasure.</p>
+
+<h2>3. Personal Data We Collect</h2>
+<ul>
+  <li><strong>Account Information:</strong> Full name, email address, authentication identifier (password managed securely by our auth provider; we do not store plaintext passwords), and Google profile metadata if you choose Google Sign-In.</li>
+  <li><strong>Student Profile Information:</strong> Date of birth, gender (optional), phone number (optional), state (India), student category, education level, field of study, college/institution name, graduation year, mandatory GitHub profile URL, and optional LinkedIn profile URL.</li>
+  <li><strong>Internship &amp; Submission Data:</strong> Selected domain, plan, duration, start/end dates, submitted GitHub repository URLs, pinned commit SHAs, evaluation verdicts, required fixes, evaluation reports, re-review requests, and certificate records.</li>
+  <li><strong>Payment Metadata:</strong> Transaction status, gateway order/payment reference IDs, amounts, invoices, and refund records. <strong>We do not store card numbers, CVV, UPI PINs, or banking passwords.</strong></li>
+  <li><strong>Technical &amp; Security Logs:</strong> Session cookies, consent timestamps/versions, IP/request metadata for security, rate limiting, and audit logs.</li>
+</ul>
+
+<h2>4. Student Identification Card</h2>
+<p>YAXORA generates an internal Student ID Card (format: <strong>YXS-YY-XXXXXX</strong>) from your profile information. It is strictly an internal platform ID and is <strong>not</strong> a government-issued ID or an official college/university identity card.</p>
+
+<h2>5. Purpose &amp; Legal Basis (Consent &amp; Withdrawal)</h2>
+<p>We process your personal data only for specific, stated purposes: creating and securing your account, verifying the 18+ requirement, managing internship enrolments, evaluating submitted projects (including via automated/AI-assisted tools), processing payments and refunds, issuing and verifying certificates, providing support/grievance resolution, and complying with Indian law.</p>
+<ul>
+  <li><strong>Withdrawal of consent:</strong> Where processing is based on your consent, you may withdraw consent at any time by emailing <a href="mailto:support@yaxora.in">support@yaxora.in</a>. Withdrawal does not affect processing performed earlier or data we are legally required to retain (such as payment/tax records).</li>
+</ul>
+
+<h2>6. Cookies &amp; Analytics</h2>
+<ul>
+  <li><strong>Essential Cookies:</strong> Used strictly to keep you signed in securely (HTTP session cookies via our authentication provider) and protect against CSRF/session misuse. Disabling essential cookies will prevent login and dashboard access.</li>
+  <li><strong>Analytics:</strong> We may use basic, privacy-respecting platform metrics to measure uptime, performance, and reliability. We do not sell personal data or run third-party behavioural advertising profiles.</li>
+</ul>
+
+<h2>7. Data Sharing &amp; Cross-Border Storage</h2>
+<p>We never sell student personal information to employers, advertisers, or data brokers. We share necessary data only with trusted service providers performing services for us:</p>
+<ul>
+  <li><strong>Cloud Hosting &amp; CDN:</strong> Vercel (website hosting, API routing, and security).</li>
+  <li><strong>Database &amp; Authentication:</strong> Supabase (PostgreSQL database, JWT authentication, and row-level security). <em>Cross-border disclosure:</em> Infrastructure regions may store or process data outside India (such as Europe/US/Asia-Pacific data centres) under encrypted transport and access controls; production database infrastructure is targeted for India (<code>ap-south-1</code> Mumbai).</li>
+  <li><strong>Transactional Email &amp; Inbox:</strong> Resend (sending verification/notification emails) and Zoho Mail (receiving support correspondence).</li>
+  <li><strong>Payment Gateways:</strong> Authorised Indian payment processors (e.g., Cashfree / Razorpay) for payment collection and refunds.</li>
+  <li><strong>AI-Assisted Evaluation Providers:</strong> Used solely to analyse submitted public repository contents as authorised under our Terms &amp; Conditions.</li>
+</ul>
+<p>Public certificate verification (<a href="/verify">/verify</a>) displays only the student&#39;s name, certificate ID, programme/domain details, issue date, and validity status &mdash; never private contact details or evaluation reports.</p>
+
+<h2>8. Data Retention Schedule</h2>
+<table>
+  <thead><tr><th>Data Category</th><th>Retention Period</th></tr></thead>
+  <tbody>
+    <tr><td>Student account &amp; profile data</td><td>Retained while your account is active; deleted within <strong>30 days</strong> of a verified account-deletion request.</td></tr>
+    <tr><td>Project submissions &amp; evaluation data</td><td>Retained for internship history, re-reviews, and plagiarism checks; deleted or anonymised within <strong>30&ndash;90 days</strong> after account deletion unless required for a dispute.</td></tr>
+    <tr><td>Payment, invoice, GST &amp; refund records</td><td>Retained for up to <strong>8 years</strong> as required under Indian accounting and tax laws.</td></tr>
+    <tr><td>Certificate verification records</td><td>Retained indefinitely (minimal public verification fields only) so employers and institutions can verify issued certificates.</td></tr>
+    <tr><td>Security, consent &amp; audit logs</td><td>Retained for up to <strong>1&ndash;3 years</strong> for security, legal compliance, and fraud prevention.</td></tr>
+  </tbody>
+</table>
+
+<h2>9. Security &amp; Personal Data Breach Notification</h2>
+<p>We apply technical and organisational safeguards including HTTPS/TLS encryption, PostgreSQL Row Level Security (RLS), role-based admin controls, rate limiting, and provider-managed password hashing.</p>
+<p>In the event of a personal data breach affecting your data, YAXORA will notify both the <strong>Data Protection Board of India (DPBI)</strong> and affected users without undue delay, including a detailed follow-up report within <strong>72 hours</strong> of becoming aware of the breach, along with recommended protective steps.</p>
+
+<h2>10. Your Privacy Rights</h2>
+<p>Subject to applicable Indian law, you have the right to:</p>
+<ul>
+  <li><strong>Access:</strong> Request a summary of the personal data we hold about you.</li>
+  <li><strong>Correction:</strong> Edit your profile directly at <a href="/dashboard/profile">/dashboard/profile</a> or request corrections via email.</li>
+  <li><strong>Erasure:</strong> Request deletion of your account and personal data (subject to statutory retention above).</li>
+  <li><strong>Withdraw Consent:</strong> Withdraw consent previously given.</li>
+  <li><strong>Grievance Redressal:</strong> Raise any privacy complaint with our Grievance Officer (listed below) and escalate to the Data Protection Board of India if unresolved.</li>
+</ul>
+<p>To exercise any right, email <a href="mailto:support@yaxora.in">support@yaxora.in</a> from your registered email address.</p>
+
+<h2>11. Grievance Officer</h2>
+<div class="info-box">
+  <p><strong>Name:</strong> Aswajith R</p>
+  <p><strong>Designation:</strong> Founder, YAXORA (Zinlu)</p>
+  <p><strong>Email:</strong> <a href="mailto:support@yaxora.in">support@yaxora.in</a></p>
+  <p><strong>Phone:</strong> <a href="tel:+918438630519">+91 8438630519</a></p>
+  <p><strong>Address:</strong> Saravanampatti, Coimbatore, Tamil Nadu 641035, India</p>
+  <p>See our full <a href="/grievance">Contact &amp; Grievance Policy</a> for ticket acknowledgement (48 hours) and resolution (within one month).</p>
+</div>
+
+    </article>
+
+    <footer class="footer">
+      <p>&copy; 2027 YAXORA &middot; Operated by Zinlu (Sole Proprietorship, MSME-registered, Proprietor: Aswajith R)</p>
+      <p>Saravanampatti, Coimbatore, Tamil Nadu 641035, India &middot; <a href="mailto:support@yaxora.in">support@yaxora.in</a> &middot; <a href="tel:+918438630519">+91 8438630519</a></p>
+    </footer>
+  </main>
+</body>
+</html>

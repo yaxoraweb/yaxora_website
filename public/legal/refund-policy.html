@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund & Cancellation Policy | YAXORA</title>
+  <meta name="description" content="Refund and cancellation rules for YAXORA virtual internship programmes." />
+  <style>
+    :root {
+      --bg: #FFF9F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F6F1EC;
+      --border: #E4DED7;
+      --ink: #222222;
+      --muted: #6B655F;
+      --orange: #FF7448;
+      --orange-dark: #E85C30;
+      --orange-soft: #FFE4D8;
+      --blue: #5468C4;
+      --blue-soft: #EEF2FF;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand img { display: block; height: 24px; width: auto; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .back-btn:hover { background: var(--surface-soft); text-decoration: none; }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    .doc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .nav-pill {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover { color: var(--ink); background: var(--surface-soft); text-decoration: none; }
+    .nav-pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 40px;
+      box-shadow: 0 20px 50px -24px rgba(34, 34, 34, 0.10);
+    }
+    @media (max-width: 640px) {
+      .card { padding: 24px 20px; border-radius: 18px; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      margin: 30px 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: #3A3531; font-size: 15px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; color: #3A3531; font-size: 15px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .callout {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+    .callout-blue {
+      background: var(--blue-soft);
+      border: 1px solid #D3E1FF;
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+    .info-box p { margin-bottom: 6px; }
+    .info-box p:last-child { margin-bottom: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 14px;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .print-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--surface-soft); color: var(--ink); }
+    @media print {
+      .topbar, .doc-nav, .print-btn { display: none !important; }
+      body { background: #FFFFFF; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .wrap { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="YAXORA Home">
+        <img src="/logo/yaxora-email-logo.png" alt="YAXORA" />
+      </a>
+      <div class="actions">
+        <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        <a href="/" class="back-btn">&larr; Back to YAXORA</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="doc-nav" aria-label="Legal documents">
+      <a href="/terms" class="nav-pill">Terms & Conditions</a>
+      <a href="/privacy" class="nav-pill">Privacy Policy</a>
+      <a href="/refund-policy" class="nav-pill active">Refund & Cancellation</a>
+      <a href="/grievance" class="nav-pill">Contact & Grievance</a>
+      <a href="/digital-delivery" class="nav-pill">Digital Delivery</a>
+    </nav>
+
+    <article class="card">
+      <span class="badge">YAXORA Legal Policy</span>
+      <h1>Refund & Cancellation Policy</h1>
+      <p class="meta"><strong>Effective &amp; Last Updated:</strong> 1 January 2027 &nbsp;&middot;&nbsp; <strong>Policy Version:</strong> 2027-01-v1 &nbsp;&middot;&nbsp; <strong>Operator:</strong> Zinlu (Sole Proprietorship, Proprietor: Aswajith R)</p>
+      
+<p>This Refund &amp; Cancellation Policy explains how payments, cancellations, and refunds work across all YAXORA virtual internship programmes operated by <strong>Zinlu</strong> (Sole Proprietorship, Proprietor: Aswajith R).</p>
+
+<h2>1. Programme Pricing &amp; No Upfront Payment</h2>
+<table>
+  <thead><tr><th>Internship Duration</th><th>Programme Fee (INR)</th></tr></thead>
+  <tbody>
+    <tr><td>15 Days</td><td>&#8377;199</td></tr>
+    <tr><td>30 Days</td><td>&#8377;399</td></tr>
+    <tr><td>45 Days</td><td>&#8377;599</td></tr>
+    <tr><td>60 Days</td><td>&#8377;799</td></tr>
+    <tr><td>90 Days</td><td>&#8377;1,199</td></tr>
+    <tr><td>180 Days</td><td>&#8377;1,999</td></tr>
+  </tbody>
+</table>
+<p>There is <strong>no upfront fee to enrol</strong>. Payment becomes due only after all required projects in your internship have passed evaluation. All listed prices are final programme fees.</p>
+
+<h2>2. Eligible Refund Situations</h2>
+<p>You are eligible for a full or applicable refund in any of the following situations:</p>
+<ol>
+  <li><strong>Duplicate Payment:</strong> You were charged more than once for the same programme enrolment.</li>
+  <li><strong>Money Debited but Payment Failed:</strong> Money was deducted from your bank/UPI/card, but the transaction failed or was never credited to YAXORA&#39;s system (reconciled automatically or refunded via the payment gateway).</li>
+  <li><strong>Paid Evaluation Report Never Delivered:</strong> You completed payment successfully, and YAXORA failed to deliver the paid detailed evaluation report.</li>
+  <li><strong>Failure to Issue an Eligible Certificate:</strong> You completed all required projects, paid successfully, and reached your scheduled internship end date, yet YAXORA failed to issue your certificate.</li>
+  <li><strong>Certificate Revoked Due to YAXORA&#39;s Mistake:</strong> Your certificate was wrongly revoked due to an error on YAXORA&#39;s part and cannot be reinstated.</li>
+</ol>
+
+<h2>3. Non-Refundable Situations</h2>
+<ul>
+  <li><strong>Change of Mind:</strong> Once the paid digital deliverables (detailed evaluation report and/or eligible certificate) have been delivered, no refund is available for change of mind.</li>
+  <li><strong>Missed Deadlines / Incomplete Projects:</strong> Because no payment is collected before passing all required projects, failing to complete projects within the duration plus 3-day grace period closes the internship without any fee owed or refund due.</li>
+  <li><strong>Revocation for Student Misconduct:</strong> Certificates revoked for proven plagiarism, false identity, impersonation, or chargeback fraud are not eligible for refund.</li>
+</ul>
+
+<h2>4. Certificate Release Timing</h2>
+<p>Please note that certificates are released <strong>only on or after the scheduled internship end date</strong> (even if you complete all projects and pay earlier). Waiting until your end date is normal and does not constitute a failure to issue.</p>
+
+<h2>5. Cancellation Policy</h2>
+<p>Before payment, you may simply stop participating with zero cancellation fee &mdash; nothing is charged upfront. Once payment is completed and digital deliverables are issued, cancellations are governed by the eligible refund conditions above.</p>
+
+<h2>6. Refund Processing Timeline</h2>
+<p>Approved refunds are initiated within <strong>7&ndash;14 business days</strong> back to the original payment method through the payment gateway. Exact credit timing depends on your bank or UPI provider.</p>
+
+<h2>7. How to Request a Refund</h2>
+<p>Email <a href="mailto:support@yaxora.in">support@yaxora.in</a> with:</p>
+<ul>
+  <li>Full name and registered email address.</li>
+  <li>Programme duration and enrolment ID (if available).</li>
+  <li>Transaction ID / payment reference number and screenshot (if money was debited).</li>
+  <li>Reason for the refund request.</li>
+</ul>
+<p>Every complaint/refund request receives a ticket number, acknowledgement within <strong>48 hours</strong>, and resolution within <strong>one month</strong> under our <a href="/grievance">Contact &amp; Grievance Policy</a>.</p>
+
+<h2>8. Contact Details</h2>
+
+<div class="info-box">
+  <p><strong>Legal Operator:</strong> Zinlu (Sole Proprietorship, MSME-registered business)</p>
+  <p><strong>Proprietor:</strong> Aswajith R</p>
+  <p><strong>Registered Address:</strong> Saravanampatti, Coimbatore, Tamil Nadu 641035, India</p>
+  <p><strong>Support &amp; Grievance Email:</strong> <a href="mailto:support@yaxora.in">support@yaxora.in</a></p>
+  <p><strong>Contact Phone:</strong> <a href="tel:+918438630519">+91 8438630519</a></p>
+  <p><strong>Website:</strong> <a href="https://www.yaxora.in">https://www.yaxora.in</a></p>
+</div>
+
+
+    </article>
+
+    <footer class="footer">
+      <p>&copy; 2027 YAXORA &middot; Operated by Zinlu (Sole Proprietorship, MSME-registered, Proprietor: Aswajith R)</p>
+      <p>Saravanampatti, Coimbatore, Tamil Nadu 641035, India &middot; <a href="mailto:support@yaxora.in">support@yaxora.in</a> &middot; <a href="tel:+918438630519">+91 8438630519</a></p>
+    </footer>
+  </main>
+</body>
+</html>
