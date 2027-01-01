@@ -43,26 +43,91 @@ function formatIstTimeLabel(isoTimestamp: string): string {
   }
 }
 
+export interface LoadedDashboardProfileRow {
+  full_name: string | null;
+  certificate_name: string | null;
+  student_code: string | null;
+  email: string | null;
+  phone_number: string | null;
+  country: string | null;
+  state: string | null;
+  gender: string | null;
+  student_category: string | null;
+  education_level: string | null;
+  field_of_study: string | null;
+  institution_name: string | null;
+  graduation_year: string | null;
+  github_username: string | null;
+  github_profile_url: string | null;
+  linkedin_url: string | null;
+  date_of_birth: string | null;
+  profile_completed?: boolean | null;
+}
+
+export const DASHBOARD_PROFILE_SELECT =
+  "full_name, certificate_name, student_code, email, phone_number, country, state, gender, student_category, education_level, field_of_study, institution_name, graduation_year, github_username, github_profile_url, linkedin_url, date_of_birth, profile_completed";
+
+export const DASHBOARD_ENROLLMENT_SELECT = `
+      id,
+      reference_code,
+      offer_letter_ref,
+      start_date,
+      end_date,
+      final_submission_date,
+      duration_days_snapshot,
+      price_inr_snapshot,
+      status,
+      confirmed_at,
+      internship_domains ( slug, name ),
+      internship_plans ( slug, days, price_inr, internship_tiers ( name ) )
+    `;
+
 /**
  * Loads the student's dashboard snapshot using ONLY the student's own
  * authenticated RLS Supabase client (NEVER service_role), guaranteeing
  * unpaid evaluation_reports can never reach the browser.
+ *
+ * Accepts optional pre-fetched profile & enrollment rows so DashboardLayout
+ * avoids duplicate sequential round-trips.
  */
 export async function loadStudentDashboardSnapshot(
   supabase: SupabaseClient,
   userId: string,
-  userEmail?: string
+  userEmail?: string,
+  prefetched?: {
+    profileRow?: LoadedDashboardProfileRow | null;
+    enrollmentRow?: Record<string, unknown> | null;
+  }
 ): Promise<LiveDashboardSnapshot> {
   const todayIst = getTodayIst();
 
-  // 1. Load student profile (own row only via RLS)
-  const { data: profileRow } = await supabase
-    .from("profiles")
-    .select(
-      "full_name, certificate_name, student_code, email, phone_number, country, state, gender, student_category, education_level, field_of_study, institution_name, graduation_year, github_username, github_profile_url, linkedin_url, date_of_birth"
-    )
-    .eq("id", userId)
-    .maybeSingle();
+  // 1. Reuse prefetched profile/enrollment when provided, otherwise fetch in parallel
+  let profileRow = prefetched?.profileRow;
+  let enrRow: Record<string, unknown> | null | undefined =
+    prefetched?.enrollmentRow;
+
+  if (profileRow === undefined || enrRow === undefined) {
+    const [profileRes, enrRes] = await Promise.all([
+      profileRow === undefined
+        ? supabase
+            .from("profiles")
+            .select(DASHBOARD_PROFILE_SELECT)
+            .eq("id", userId)
+            .maybeSingle()
+        : Promise.resolve({ data: profileRow }),
+      enrRow === undefined
+        ? supabase
+            .from("enrollments")
+            .select(DASHBOARD_ENROLLMENT_SELECT)
+            .eq("user_id", userId)
+            .order("created_at", { ascending: false })
+            .limit(1)
+            .maybeSingle()
+        : Promise.resolve({ data: enrRow }),
+    ]);
+    profileRow = (profileRes.data as LoadedDashboardProfileRow | null) ?? null;
+    enrRow = (enrRes.data as Record<string, unknown> | null) ?? null;
+  }
 
   const ghUser = profileRow?.github_username || "";
   const profile: StudentProfile = {
@@ -93,29 +158,10 @@ export async function loadStudentDashboardSnapshot(
     dateOfBirth: profileRow?.date_of_birth || "",
   };
 
-  // 2. Load most recent enrollment (active/grace prioritized via created_at desc)
-  const { data: enrRow } = await supabase
-    .from("enrollments")
-    .select(`
-      id,
-      reference_code,
-      offer_letter_ref,
-      start_date,
-      end_date,
-      final_submission_date,
-      duration_days_snapshot,
-      price_inr_snapshot,
-      status,
-      confirmed_at,
-      internship_domains ( slug, name ),
-      internship_plans ( slug, days, price_inr, internship_tiers ( name ) )
-    `)
-    .eq("user_id", userId)
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const enrollmentRow = enrRow as any;
 
-  if (!enrRow) {
+  if (!enrollmentRow) {
     return {
       todayIst,
       profile,
@@ -146,14 +192,14 @@ export async function loadStudentDashboardSnapshot(
           project_requirements ( id, req_code, sort_order, requirement_text, evidence_hint )
         )
       `)
-      .eq("enrollment_id", enrRow.id)
+      .eq("enrollment_id", enrollmentRow.id)
       .order("sequence_order", { ascending: true }),
     supabase
       .from("submissions")
       .select(
         "id, enrollment_project_id, attempt_number, repo_url, commit_sha, notes, submitted_at, submitted_at_ist, in_time, status"
       )
-      .eq("enrollment_id", enrRow.id)
+      .eq("enrollment_id", enrollmentRow.id)
       .order("attempt_number", { ascending: true }),
     supabase
       .from("evaluations")
@@ -171,7 +217,7 @@ export async function loadStudentDashboardSnapshot(
     supabase
       .from("payments")
       .select("id, status, gateway_payment_id, failure_reason, paid_at")
-      .eq("enrollment_id", enrRow.id)
+      .eq("enrollment_id", enrollmentRow.id)
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle(),
@@ -180,7 +226,7 @@ export async function loadStudentDashboardSnapshot(
       .select(
         "certificate_id, recipient_name, domain_slug, domain_name, duration_days, tier_name, start_date, end_date, issue_date, status"
       )
-      .eq("enrollment_id", enrRow.id)
+      .eq("enrollment_id", enrollmentRow.id)
       .eq("status", "issued")
       .maybeSingle(),
   ]);
@@ -242,7 +288,7 @@ export async function loadStudentDashboardSnapshot(
     const prevPassed = idx === 0 ? true : epRows[idx - 1]?.status === "passed";
     const unlock = isProjectUnlockedIst({
       sequenceOrder: ep.sequence_order,
-      startDate: enrRow.start_date,
+      startDate: enrollmentRow.start_date,
       previousProjectPassed: prevPassed,
       todayIst,
     });
@@ -273,12 +319,12 @@ export async function loadStudentDashboardSnapshot(
     };
   });
 
-  const domainObj = Array.isArray(enrRow.internship_domains)
-    ? enrRow.internship_domains[0]
-    : enrRow.internship_domains;
-  const planObj = Array.isArray(enrRow.internship_plans)
-    ? enrRow.internship_plans[0]
-    : enrRow.internship_plans;
+  const domainObj = Array.isArray(enrollmentRow.internship_domains)
+    ? enrollmentRow.internship_domains[0]
+    : enrollmentRow.internship_domains;
+  const planObj = Array.isArray(enrollmentRow.internship_plans)
+    ? enrollmentRow.internship_plans[0]
+    : enrollmentRow.internship_plans;
   const tierObj = planObj?.internship_tiers
     ? Array.isArray(planObj.internship_tiers)
       ? planObj.internship_tiers[0]
@@ -302,18 +348,18 @@ export async function loadStudentDashboardSnapshot(
   );
 
   const enrollment: EnrollmentData = {
-    id: enrRow.id,
-    referenceCode: enrRow.reference_code,
+    id: enrollmentRow.id,
+    referenceCode: enrollmentRow.reference_code,
     domainSlug: (domainObj?.slug || "full-stack-development") as FieldSlug,
     domainName: domainObj?.name || "",
     planId: planObj?.slug || "",
-    planDays: (enrRow.duration_days_snapshot || 15) as PlanDays,
+    planDays: (enrollmentRow.duration_days_snapshot || 15) as PlanDays,
     planTierName: tierObj?.name || "",
-    planPriceInr: enrRow.price_inr_snapshot,
-    confirmed: Boolean(enrRow.confirmed_at),
-    startDate: enrRow.start_date,
-    endDate: enrRow.end_date,
-    offerLetterRef: enrRow.offer_letter_ref,
+    planPriceInr: enrollmentRow.price_inr_snapshot,
+    confirmed: Boolean(enrollmentRow.confirmed_at),
+    startDate: enrollmentRow.start_date,
+    endDate: enrollmentRow.end_date,
+    offerLetterRef: enrollmentRow.offer_letter_ref,
     starterRepoUrl: "",
     projects,
     paymentStatus,
