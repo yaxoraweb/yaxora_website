@@ -1703,11 +1703,14 @@ export type Database = {
           email: string
           field_of_study: string | null
           full_name: string
+          gender: string | null
+          github_profile_url: string | null
           github_username: string | null
           graduation_year: string | null
           id: string
           institution_name: string | null
           is_under_18: boolean
+          linkedin_url: string | null
           marketing_opt_in: boolean
           parental_consent_confirmed: boolean
           phone_number: string | null
@@ -1715,6 +1718,7 @@ export type Database = {
           privacy_policy_accepted_at: string | null
           profile_completed: boolean
           role: string
+          state: string | null
           student_category: string | null
           student_code: string | null
           terms_accepted_at: string | null
@@ -1733,11 +1737,14 @@ export type Database = {
           email: string
           field_of_study?: string | null
           full_name: string
+          gender?: string | null
+          github_profile_url?: string | null
           github_username?: string | null
           graduation_year?: string | null
           id: string
           institution_name?: string | null
           is_under_18?: boolean
+          linkedin_url?: string | null
           marketing_opt_in?: boolean
           parental_consent_confirmed?: boolean
           phone_number?: string | null
@@ -1745,6 +1752,7 @@ export type Database = {
           privacy_policy_accepted_at?: string | null
           profile_completed?: boolean
           role?: string
+          state?: string | null
           student_category?: string | null
           student_code?: string | null
           terms_accepted_at?: string | null
@@ -1762,11 +1770,14 @@ export type Database = {
           email?: string
           field_of_study?: string | null
           full_name?: string
+          gender?: string | null
+          github_profile_url?: string | null
           github_username?: string | null
           graduation_year?: string | null
           id?: string
           institution_name?: string | null
           is_under_18?: boolean
+          linkedin_url?: string | null
           marketing_opt_in?: boolean
           parental_consent_confirmed?: boolean
           phone_number?: string | null
@@ -1774,6 +1785,7 @@ export type Database = {
           privacy_policy_accepted_at?: string | null
           profile_completed?: boolean
           role?: string
+          state?: string | null
           student_category?: string | null
           student_code?: string | null
           terms_accepted_at?: string | null

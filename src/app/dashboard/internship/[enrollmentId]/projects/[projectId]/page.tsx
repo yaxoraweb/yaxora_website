@@ -36,7 +36,9 @@ function ProjectDetailContent() {
   const [repoUrl, setRepoUrl] = useState("");
   const [notes, setNotes] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedBanner, setSubmittedBanner] = useState(false);
+  const [submittedSha, setSubmittedSha] = useState<string | null>(null);
 
   const {
     isLoading,
@@ -44,7 +46,6 @@ function ProjectDetailContent() {
     retryLoad,
     enrollment,
     derived,
-    recordMockSubmission,
   } = useDashboard();
 
   const derivedProject = useMemo(() => {
@@ -86,18 +87,56 @@ function ProjectDetailContent() {
   const { project, derivedStatus, canSubmit, latestSubmission, latestEvaluation } =
     derivedProject;
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const trimmed = repoUrl.trim();
-    if (!/^https:\/\/github\.com\/[^/\s]+\/[^/\s]+/i.test(trimmed)) {
+    if (!/^https:\/\/(?:www\.)?github\.com\/[^/\s]+\/[^/\s]+/i.test(trimmed)) {
       setFormError("Enter a valid public GitHub repository URL (https://github.com/user/repo).");
       return;
     }
+
     setFormError(null);
-    recordMockSubmission(project.id, trimmed, notes.trim() || undefined);
-    setSubmittedBanner(true);
-    setRepoUrl("");
-    setNotes("");
+    setSubmittedBanner(false);
+    setIsSubmitting(true);
+
+    try {
+      const idempotencyKey =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+
+      const res = await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          enrollmentProjectId: project.id,
+          repoUrl: trimmed,
+          notes: notes.trim() || undefined,
+          idempotencyKey,
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        commitSha?: string;
+        error?: string;
+      } | null;
+
+      if (!res.ok || !data?.ok) {
+        setFormError(data?.error || "Unable to submit your repository right now.");
+        return;
+      }
+
+      setSubmittedSha(data.commitSha ? data.commitSha.slice(0, 7) : null);
+      setSubmittedBanner(true);
+      setRepoUrl("");
+      setNotes("");
+      retryLoad();
+    } catch {
+      setFormError("Network error while submitting your repository. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   const tabs: { key: ProjectTab; label: string }[] = [
@@ -268,8 +307,9 @@ function ProjectDetailContent() {
                 aria-hidden="true"
               />
               <span>
-                Mock submission recorded. In production, this sends your GitHub
-                repository to the evaluation queue.
+                Submission received and queued for evaluation
+                {submittedSha ? ` (pinned commit ${submittedSha})` : ""}. You
+                will see results in the Evaluation tab once checked.
               </span>
             </div>
           )}
@@ -346,10 +386,11 @@ function ProjectDetailContent() {
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FF7448] px-6 py-3 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#E85C30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222222]"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 rounded-full bg-[#FF7448] px-6 py-3 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#E85C30] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222222]"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                <span>Submit repository</span>
+                <span>{isSubmitting ? "Verifying & submitting..." : "Submit repository"}</span>
               </button>
             </form>
           ) : (
